@@ -53,3 +53,7 @@ The default OSI lab is now focused on the seven layers rather than the classroom
 ## Visual-first arrangement
 
 The OSI studio opens with the message composer and an always-visible interactive dual-stack 3D model. Sender and receiver both have L7 at the top and L1 at the bottom. Clicking a 3D layer selects its guided lesson; the LAN is a separate forwarding stage. Controls sit directly below the scene, and the lesson below shows input, operations and output. Reference protocols and advanced packet fields are collapsible. The model is conceptual, uses existing byte calculations, and has a 2D fallback for unavailable WebGL.
+
+## Practical 02 — TCP/IP Model
+
+Available at `/#/lab/tcpip`. Interactive four-layer 3D stacks, nine guided stages, TCP/UDP transport selection, computed UDP/TCP/IPv4/Ethernet headers and checksums, receiver decoding, OSI mapping and protocol comparison. The catalogue and homepage expose both available labs. Simulation assumes an established TCP connection (TCP mode only), resolved MACs and same-subnet Ethernet; no live traffic.
