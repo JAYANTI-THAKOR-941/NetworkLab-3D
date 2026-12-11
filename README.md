@@ -37,3 +37,7 @@ Only Practical 01 is implemented. Other catalogue entries are planned, not worki
 - tests/osi.test.js — Node test suite
 
 Future labs: TCP/IP, addressing, ARP, switching, routing, network services, wireless, security, and troubleshooting.
+
+## Guided OSI walkthrough
+
+Send Message starts at Application. Next Layer advances exactly one of 15 steps; Auto play allows 5.5 seconds per step at 1x. The layer processing panel shows before/after data, operations, highlighted header changes, parsed field values, and conceptual physical bit levels. The receiver extracts its text from the generated Ethernet frame after validating FCS, IPv4 and TCP checksums, addresses and port. Still an educational same-subnet simulation, not actual socket transmission. The physical waveform is an illustrative binary representation, not Ethernet line coding.
