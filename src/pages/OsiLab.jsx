@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ArrowRight,Play,Pause,RotateCcw,CheckCircle2,Radio,Layers3} from 'lucide-react';
 import ClassroomLab from './ClassroomLab.jsx';
+import LayerStudio from './LayerStudio.jsx';
 import NetworkScene from '../components/NetworkScene.jsx';
 import LayerProcess from '../components/LayerProcess.jsx';
 import {receiveFrame} from '../engine/layerFlow.js';
@@ -31,4 +32,4 @@ function ClassicOsiLab({onClassroom}){
  </main>
 }
 
-export default function OsiLab(){const [classic,setClassic]=useState(false);return classic?<ClassicOsiLab onClassroom={()=>setClassic(false)}/>:<ClassroomLab onClassic={()=>setClassic(true)}/>;}
+export default function OsiLab(){const [classroom,setClassroom]=useState(false);return classroom?<ClassroomLab onClassic={()=>setClassroom(false)}/>:<LayerStudio onClassroom={()=>setClassroom(true)}/>;}

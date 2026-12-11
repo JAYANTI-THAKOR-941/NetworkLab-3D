@@ -45,3 +45,7 @@ Send Message starts at Application. Next Layer advances exactly one of 15 steps;
 ## Immersive classroom (default OSI lab)
 
 A 3D computer classroom with three PCs, switch, cable paths, sender and receiver chat panels. A cold-cache simulation adds ARP broadcast/reply, TCP three-way handshake, OSI data transmission, and TCP acknowledgment. Control frames are built with computed FCS and TCP/IP checksums. Interactive simulated capture, MAC table, ARP cache, cable-disconnect and closed-service scenarios are included. Classic 15-layer walkthrough remains available. The network is entirely virtual and models a single payload without a full TCP state machine or real NIC signals.
+
+## Layer-first teaching studio (default)
+
+The default OSI lab is now focused on the seven layers rather than the classroom. Select any sender or receiver layer, read its role, PDU, addressing, protocols, devices and examples, and run three teaching operations to reveal the output. The default guided sequence contains 15 stages (seven sender layers, switch forwarding, seven receiver layers). Byte calculations are reused from the packet engine, not invented headers. The 3D view and detailed inspector are optional; the separate ARP/TCP classroom remains available. Operations represent conceptual teaching stages, not a live protocol execution engine.
