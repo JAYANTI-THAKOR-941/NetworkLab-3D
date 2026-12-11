@@ -69,3 +69,7 @@ LAN now includes six endpoints and two interconnected switches. MAN has two offi
 ## Practical 04 — Client–Server and Peer-to-Peer
 
 Available at `/#/lab/architectures`. Four virtual PCs, two switches and an optional dedicated file server. Choose requester, provider and sample resource; follow request, provider processing and response through the 3D LAN. Peer roles can be swapped. HTTP-style 200, 403 and 404 responses, unavailable service and link failure are simulated. Content-Length is calculated from the sample text body. No actual HTTP connections, external file transfers, packet segmentation or peer discovery.
+
+## Practical 05 — Hub, Switch & Router
+
+Available at `/#/lab/devices`. Four PCs, hub or switch star, or two routed LANs. Animated multiple outgoing paths show repeater behavior, unknown unicast flooding, MAC learning and known unicast. Compare local and remote routing, TTL and MAC changes, default gateway failure and ARP broadcast boundaries. Packet metadata is conceptual; no real signals, packets or collision timing.
