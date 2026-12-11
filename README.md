@@ -41,3 +41,7 @@ Future labs: TCP/IP, addressing, ARP, switching, routing, network services, wire
 ## Guided OSI walkthrough
 
 Send Message starts at Application. Next Layer advances exactly one of 15 steps; Auto play allows 5.5 seconds per step at 1x. The layer processing panel shows before/after data, operations, highlighted header changes, parsed field values, and conceptual physical bit levels. The receiver extracts its text from the generated Ethernet frame after validating FCS, IPv4 and TCP checksums, addresses and port. Still an educational same-subnet simulation, not actual socket transmission. The physical waveform is an illustrative binary representation, not Ethernet line coding.
+
+## Immersive classroom (default OSI lab)
+
+A 3D computer classroom with three PCs, switch, cable paths, sender and receiver chat panels. A cold-cache simulation adds ARP broadcast/reply, TCP three-way handshake, OSI data transmission, and TCP acknowledgment. Control frames are built with computed FCS and TCP/IP checksums. Interactive simulated capture, MAC table, ARP cache, cable-disconnect and closed-service scenarios are included. Classic 15-layer walkthrough remains available. The network is entirely virtual and models a single payload without a full TCP state machine or real NIC signals.

@@ -1,10 +1,11 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ArrowRight,Play,Pause,RotateCcw,CheckCircle2,Radio,Layers3} from 'lucide-react';
+import ClassroomLab from './ClassroomLab.jsx';
 import NetworkScene from '../components/NetworkScene.jsx';
 import LayerProcess from '../components/LayerProcess.jsx';
 import {receiveFrame} from '../engine/layerFlow.js';
 import {buildPacket,inspect,steps,layers,endpoints,toHex,toBits} from '../engine/osi.js';
-export default function OsiLab(){
+function ClassicOsiLab({onClassroom}){
  const [message,setMessage]=useState('Hello from Prakshal!');
  const [step,setStep]=useState(-1),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[format,setFormat]=useState('hex');
  const packet=useMemo(()=>buildPacket(message),[message]);const current=steps[step];const details=inspect(packet,step);const done=step===steps.length-1;const received=useMemo(()=>receiveFrame(packet.frame).text,[packet]);
@@ -14,7 +15,7 @@ export default function OsiLab(){
  const previous=()=>{setPlaying(false);setStep(s=>Math.max(-1,s-1))};
  const play=()=>{if(playing){setPlaying(false);return;}if(!message.trim())return;if(done||step<0)setStep(0);setPlaying(true)};
  return <main className="container lab-page">
- <a href="#/practicals" className="back"><ArrowLeft size={17}/> All practicals</a>
+ <div className="panel-title"><a href="#/practicals" className="back"><ArrowLeft size={17}/> All practicals</a><button className="secondary" onClick={onClassroom}>Open immersive classroom <ArrowRight size={16}/></button></div>
  <div className="page-heading"><div><span className="eyebrow">PRACTICAL 01 / NETWORK FOUNDATIONS</span><h1>OSI Model & Data Transmission</h1><p>Send a real message through a simulated Ethernet LAN. Inspect what each layer receives, processes and passes onward.</p></div><span className="status available"><Radio size={15}/> Interactive simulation</span></div>
  <div className="lab-layout"><section className="panel workspace"><div className="panel-title"><h2>3D network workspace</h2><span className="mini">Same subnet · Ethernet LAN</span></div><NetworkScene step={step} playing={playing} speed={speed}/>
  <div className="progress" role="progressbar" aria-label="Transmission progress" aria-valuenow={step+1} aria-valuemin={0} aria-valuemax={steps.length}><div style={{width:((step+1)/steps.length*100)+'%'}}/></div>
@@ -29,3 +30,5 @@ export default function OsiLab(){
  <section className="panel learning"><h2>Learn the seven layers</h2><div className="layer-grid">{layers.map(l=><article key={l.n}><span style={{background:l.color}}>L{l.n}</span><h3>{l.name}</h3><small>{l.pdu}</small><p>{l.send}</p></article>)}</div><h3>Try it yourself</h3><ol><li>Send a short message and follow each encapsulation step.</li><li>Compare the TCP segment, IPv4 packet and Ethernet frame lengths.</li><li>Send a Gujarati or Hindi message and compare its UTF-8 byte count.</li><li>Inspect the FCS and explain why the switch does not change the IP TTL.</li></ol><p className="muted">OSI is a reference model; TCP/IP applications commonly implement presentation and session functions together. This example omits physical line coding, preamble, inter-frame gap and TCP handshake.</p></section>
  </main>
 }
+
+export default function OsiLab(){const [classic,setClassic]=useState(false);return classic?<ClassicOsiLab onClassroom={()=>setClassic(false)}/>:<ClassroomLab onClassic={()=>setClassic(true)}/>;}
