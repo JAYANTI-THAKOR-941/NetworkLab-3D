@@ -1,0 +1,39 @@
+# Prakshal NetworkLab 3D
+
+Interactive networking education for Prakshal IT Academy, Gandhinagar.
+
+## Start locally
+
+Requires Node.js 22+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for packet engine tests and `npm run build` for a production build. Deploy the `dist` directory as a static site (Vercel: Vite preset). Hash routing avoids server rewrite requirements.
+
+## Initial release
+
+- Responsive Prakshal-inspired lime, green and white design, with a custom text/icon brand (official logo asset not supplied).
+- Home, practical catalogue, about page and interactive OSI lab.
+- Search and filter a catalogue of 72 planned/available practical topics (see src/data/practicals.js for the source of truth).
+- Real WebGL 3D geometry using Three.js, React Three Fiber and Drei; orbit, pan and zoom.
+- 15-stage sender / wire / receiver animation with play, pause, reset, step controls and speed.
+- UTF-8 encoding, illustrative established TCP segment, IPv4 packet, Ethernet frame, padding, TCP/IPv4 checksums and Ethernet CRC32/FCS calculated in JavaScript.
+- HEX/binary packet inspector and layer-by-layer learning notes.
+
+## Scope and limitations
+
+Only Practical 01 is implemented. Other catalogue entries are planned, not working labs. This is an educational browser simulation, not a network emulator or real packet capture. It assumes an established TCP connection, resolved ARP and learned MAC addresses on a same-subnet Ethernet LAN. OSI layers 5–7 do not get fictional protocol headers. Physical signaling, Ethernet preamble and inter-frame gap are omitted. No backend, privileged access or real packet transmission is required. WebGL is required for the 3D viewport; the timeline and inspector remain available without it.
+
+## Architecture
+
+- src/data/practicals.js — curriculum catalogue
+- src/engine/osi.js — pure packet-building and inspection functions
+- src/components/NetworkScene.jsx — reusable Three.js scene
+- src/pages/OsiLab.jsx — interactive practical
+- src/App.jsx — site shell and hash routing
+- tests/osi.test.js — Node test suite
+
+Future labs: TCP/IP, addressing, ARP, switching, routing, network services, wireless, security, and troubleshooting.
