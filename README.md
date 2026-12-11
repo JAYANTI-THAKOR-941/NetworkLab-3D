@@ -49,3 +49,7 @@ A 3D computer classroom with three PCs, switch, cable paths, sender and receiver
 ## Layer-first teaching studio (default)
 
 The default OSI lab is now focused on the seven layers rather than the classroom. Select any sender or receiver layer, read its role, PDU, addressing, protocols, devices and examples, and run three teaching operations to reveal the output. The default guided sequence contains 15 stages (seven sender layers, switch forwarding, seven receiver layers). Byte calculations are reused from the packet engine, not invented headers. The 3D view and detailed inspector are optional; the separate ARP/TCP classroom remains available. Operations represent conceptual teaching stages, not a live protocol execution engine.
+
+## Visual-first arrangement
+
+The OSI studio opens with the message composer and an always-visible interactive dual-stack 3D model. Sender and receiver both have L7 at the top and L1 at the bottom. Clicking a 3D layer selects its guided lesson; the LAN is a separate forwarding stage. Controls sit directly below the scene, and the lesson below shows input, operations and output. Reference protocols and advanced packet fields are collapsible. The model is conceptual, uses existing byte calculations, and has a 2D fallback for unavailable WebGL.
