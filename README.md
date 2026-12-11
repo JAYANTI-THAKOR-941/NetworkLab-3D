@@ -57,3 +57,7 @@ The OSI studio opens with the message composer and an always-visible interactive
 ## Practical 02 — TCP/IP Model
 
 Available at `/#/lab/tcpip`. Interactive four-layer 3D stacks, nine guided stages, TCP/UDP transport selection, computed UDP/TCP/IPv4/Ethernet headers and checksums, receiver decoding, OSI mapping and protocol comparison. The catalogue and homepage expose both available labs. Simulation assumes an established TCP connection (TCP mode only), resolved MACs and same-subnet Ethernet; no live traffic.
+
+## Practical 03 — LAN, MAN and WAN
+
+Available at `/#/lab/network-types`. Select three conceptual network topologies, send a message and inspect per-device forwarding, MAC address changes, IP subnet decisions and router TTL decrements. Link-down and missing gateway faults demonstrate failed delivery. The 3D scene is illustrative; this lab models packet metadata rather than actual serialized frames or live traffic. All three available labs appear in the catalogue.
