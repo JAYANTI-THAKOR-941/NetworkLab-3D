@@ -77,3 +77,7 @@ Available at `/#/lab/devices`. Four PCs, hub or switch star, or two routed LANs.
 ## Practical 06 — Star, Bus, Ring & Mesh
 
 Available at `/#/lab/topologies`. Six-station star, shared coax bus with taps/terminators, single-direction legacy ring, and four-router full mesh with attached hosts. Select endpoints, inspect links, disconnect any link and follow topology-specific events. Mesh demonstrates graph-based alternate path selection; bus and ring are conceptual legacy examples, not physical signal timing or actual token/routing protocol implementations.
+
+## Practical 07 — Ethernet & Fiber Media
+
+Available at `/#/lab/media`. Copper 1000BASE-T, OM2 1000BASE-SX and single-mode 1000BASE-LX examples, enlarged 3D cable cutaways, transmitter/receiver PHY, frame-only serialization and propagation estimates, supported-reach checks, incompatible transceiver/unplugged link scenarios, injected residual bit error and computed FCS validation. Physical signaling is illustrative, not a real waveform or optical budget calculation.
