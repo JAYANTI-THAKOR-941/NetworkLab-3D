@@ -89,3 +89,7 @@ Default scene shows six PCs in two virtual rooms, two access-switch racks with p
 ## Practical 08 — RJ45 crimping and wire-map testing
 
 Available at `/#/lab/cabling`. Interactive 3D connector workbench, six guided termination steps per end, manual wire swapping and optional demonstration auto-arrange, T568A/B reference, A-A/B-B straight-through and classic 10/100 A-B crossover tasks. Both ends must be crimped before sequential virtual tester scan. Wire-map logic detects opens, shorts and miswiring; extra colour-based pair checks illustrate split pairs that simple continuity testing cannot detect. No actual electrical measurements or cable certification.
+
+## Practical 09 — Speed, Duplex & Auto-Negotiation
+
+Available at `/#/lab/duplex`. Configure two legacy 10/100 Ethernet ports, compare auto negotiation and parallel detection, matched full/half duplex, speed and duplex mismatch. Animated bidirectional attempts, deterministic collision/backoff examples, cable failure and port inspection. Counters are illustrative rather than hardware measurements; no real PHY or traffic.
