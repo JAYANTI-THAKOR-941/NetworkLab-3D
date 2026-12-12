@@ -85,3 +85,7 @@ Available at `/#/lab/media`. Copper 1000BASE-T, OM2 1000BASE-SX and single-mode 
 ## Practical 07 — campus upgrade
 
 Default scene shows six PCs in two virtual rooms, two access-switch racks with port LEDs, copper access patch cables, and a selectable copper/SX/LX uplink. Fixed PC A1 → SW-A → SW-B → PC B1 transmission with store-and-forward checks and unchanged TTL. Access cable failure demonstrates isolation; unrelated PCs do not affect the selected path. Toggle the original enlarged uplink cutaway, inspect ports, and compare link faults. Actual frame bytes and FCS are reused; no real PHY simulation, physical cable measurements or dynamic traffic.
+
+## Practical 08 — RJ45 crimping and wire-map testing
+
+Available at `/#/lab/cabling`. Interactive 3D connector workbench, six guided termination steps per end, manual wire swapping and optional demonstration auto-arrange, T568A/B reference, A-A/B-B straight-through and classic 10/100 A-B crossover tasks. Both ends must be crimped before sequential virtual tester scan. Wire-map logic detects opens, shorts and miswiring; extra colour-based pair checks illustrate split pairs that simple continuity testing cannot detect. No actual electrical measurements or cable certification.
