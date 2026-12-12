@@ -81,3 +81,7 @@ Available at `/#/lab/topologies`. Six-station star, shared coax bus with taps/te
 ## Practical 07 — Ethernet & Fiber Media
 
 Available at `/#/lab/media`. Copper 1000BASE-T, OM2 1000BASE-SX and single-mode 1000BASE-LX examples, enlarged 3D cable cutaways, transmitter/receiver PHY, frame-only serialization and propagation estimates, supported-reach checks, incompatible transceiver/unplugged link scenarios, injected residual bit error and computed FCS validation. Physical signaling is illustrative, not a real waveform or optical budget calculation.
+
+## Practical 07 — campus upgrade
+
+Default scene shows six PCs in two virtual rooms, two access-switch racks with port LEDs, copper access patch cables, and a selectable copper/SX/LX uplink. Fixed PC A1 → SW-A → SW-B → PC B1 transmission with store-and-forward checks and unchanged TTL. Access cable failure demonstrates isolation; unrelated PCs do not affect the selected path. Toggle the original enlarged uplink cutaway, inspect ports, and compare link faults. Actual frame bytes and FCS are reused; no real PHY simulation, physical cable measurements or dynamic traffic.
