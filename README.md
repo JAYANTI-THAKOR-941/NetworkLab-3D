@@ -73,3 +73,7 @@ Available at `/#/lab/architectures`. Four virtual PCs, two switches and an optio
 ## Practical 05 — Hub, Switch & Router
 
 Available at `/#/lab/devices`. Four PCs, hub or switch star, or two routed LANs. Animated multiple outgoing paths show repeater behavior, unknown unicast flooding, MAC learning and known unicast. Compare local and remote routing, TTL and MAC changes, default gateway failure and ARP broadcast boundaries. Packet metadata is conceptual; no real signals, packets or collision timing.
+
+## Practical 06 — Star, Bus, Ring & Mesh
+
+Available at `/#/lab/topologies`. Six-station star, shared coax bus with taps/terminators, single-direction legacy ring, and four-router full mesh with attached hosts. Select endpoints, inspect links, disconnect any link and follow topology-specific events. Mesh demonstrates graph-based alternate path selection; bus and ring are conceptual legacy examples, not physical signal timing or actual token/routing protocol implementations.
