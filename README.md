@@ -141,3 +141,7 @@ Available at `/#/lab/mac-learning`. Persistent per-switch dynamic CAM tables, tw
 ## Practical 21 — Ethernet Frame Forwarding
 
 Available at `/#/lab/ethernet-forwarding`. Independently configured switch modes, six-PC loop-free topology, Ethernet frame/FCS generation, corrupted and runt frame cases, known/unknown/broadcast lookup and ideal equal-rate timing comparisons. Cut-through waits for 14-byte header in the model. Actual devices can mark/truncate corrupted traffic; no real packets or benchmarks.
+
+## Practical 22 — VLAN Access Ports
+
+Available at `/#/lab/vlan-access`. Six PCs, one access switch, editable VLAN database and port membership/state, per-VLAN broadcast/known/unknown unicast isolation, untagged frame bytes and limited transactional Cisco-inspired command parser. No real device CLI, IP traffic, trunking or inter-VLAN routing.
