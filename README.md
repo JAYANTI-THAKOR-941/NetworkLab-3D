@@ -145,3 +145,7 @@ Available at `/#/lab/ethernet-forwarding`. Independently configured switch modes
 ## Practical 22 — VLAN Access Ports
 
 Available at `/#/lab/vlan-access`. Six PCs, one access switch, editable VLAN database and port membership/state, per-VLAN broadcast/known/unknown unicast isolation, untagged frame bytes and limited transactional Cisco-inspired command parser. No real device CLI, IP traffic, trunking or inter-VLAN routing.
+
+## Practical 23 — 802.1Q Trunking
+
+Available at `/#/lab/trunking`. Two static trunk endpoints, six editable access ports, native and allowed VLANs, tagged/untagged wire frames with computed CRC32, native mismatch and shutdown scenarios, and limited virtual trunk CLI. Fixed VLANs 1,10,20,30 and simplified data plane; no real CLI, STP, DTP or live traffic.
