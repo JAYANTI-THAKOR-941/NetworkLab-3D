@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey,elect,virtualMac} from '../src/engine/fhrp.js';
+test('gateway failover and restoration',()=>{const j=journey(defaults());assert.deepEqual(j.results.map(x=>x.election.active),['R1','R2','R1']);assert.deepEqual(j.results.map(x=>x.delivered),[4,4,4]);assert.ok(j.events.filter(e=>e.frame).every(e=>e.frame.valid));});
+test('preemption and tracking',()=>{const c=defaults();c.preempt.R1=false;assert.equal(journey(c).results[2].election.active,'R2');assert.equal(journey({...defaults(),fault:'wan-R1',track:false}).results[1].delivered,0);assert.equal(journey({...defaults(),fault:'wan-R1'}).results[1].delivered,4);});
+test('GLBP sharing',()=>{const j=journey({...defaults(),protocol:'glbp'});assert.deepEqual(j.results[0].outcomes.map(x=>x.owner),['R1','R2','R1','R2']);assert.equal(j.results[1].delivered,4);assert.notEqual(virtualMac('glbp',1),virtualMac('glbp',2));});

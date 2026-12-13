@@ -201,3 +201,7 @@ Available at `/#/lab/rip`. Synchronous distance-vector rounds, hop count and met
 ## Practical 36 — EIGRP Fundamentals
 
 Available at `/#/lab/eigrp`. Classic composite metric with common bandwidth and configurable WAN delays, matching-AS neighbors, generated Hello packets, successor and feasibility condition, staged link failure with local repair versus conceptual Query/Reply, and bidirectional ICMP. Converged model, not full distributed DUAL or real traffic.
+
+## Practical 37 — First Hop Redundancy
+
+Available at `/#/lab/fhrp`. Two gateways and four clients, HSRP v1/VRRP v2 stable-state election, GLBP conceptual AVG/AVF sharing, virtual IP/MAC and ARP cache, priority/preemption, uplink tracking and staged failure/restoration. Generated ARP/Ethernet/ICMP bytes; FHRP control messages, timers and GLBP state transitions are conceptual, not live protocol implementations.
