@@ -62,3 +62,6 @@
 
 /* Practical 18: hop results */
 .trace-hops{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.trace-hops span{padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600}.trace-known{background:#e4efd4;color:#376e47}.trace-unknown{background:#e9eae5;color:#667168}
+
+/* Practical 19 */
+.frag-original{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0}.frag-original span,.frag-original strong{padding:12px;border-radius:6px;background:#376e47;color:#fff;font-size:12px}.frag-original strong{flex:1;background:#dbe9d0;color:#294932}.frag-strip{display:flex;gap:3px;overflow-x:auto;margin:12px 0}.frag-strip>div{min-width:60px;background:#e6eae3;border:1px solid #aebdad;border-radius:6px;padding:10px;text-align:center;color:#415d48}.frag-strip>div.frag-arrived{background:#b9dc83;border-color:#95c11f;color:#24422d}.frag-strip small,.frag-strip b{display:block}.frag-strip small{font-size:11px}

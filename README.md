@@ -129,3 +129,7 @@ Available at `/#/lab/icmp`. Virtual ping parser restricted to lab addresses, fou
 ## Practical 18 — Traceroute & TTL
 
 Available at `/#/lab/traceroute`. Virtual Windows-style ICMP tracert with three probes per TTL, bidirectional 3D router path, generated IPv4/ICMP checksums, hop table, silent-router, delay, partial-loss, no-route and destination-silence cases. Fixed topology and simulated RTT; no real network commands or DNS.
+
+## Practical 19 — MTU & Fragmentation
+
+Available at `/#/lab/fragmentation`. Configurable IPv4 total size and bottleneck IP MTU, DF/MF and eight-byte offsets, actual fragment header checksums and payload reassembly, ICMP Type 3 Code 4 with next-hop MTU, loss and reordered delivery. Fixed 3D route and simulated link/timer behavior; no live traffic.
