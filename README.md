@@ -93,3 +93,7 @@ Available at `/#/lab/cabling`. Interactive 3D connector workbench, six guided te
 ## Practical 09 — Speed, Duplex & Auto-Negotiation
 
 Available at `/#/lab/duplex`. Configure two legacy 10/100 Ethernet ports, compare auto negotiation and parallel detection, matched full/half duplex, speed and duplex mismatch. Animated bidirectional attempts, deterministic collision/backoff examples, cable failure and port inspection. Counters are illustrative rather than hardware measurements; no real PHY or traffic.
+
+## Practical 10 — IPv4 Addressing and Default Gateway
+
+Available at `/#/lab/ipv4`. Six editable hosts, two LANs and fixed connected router interfaces. Simulates both ICMP echo request and reply, per-host subnet decisions, next-hop ARP broadcasts/replies, routing, TTL and MAC changes. Includes subnet inspector, gateway/mask/duplicate IP faults and virtual ping console. Conceptual packets and lab-specific validation, no live network traffic.
