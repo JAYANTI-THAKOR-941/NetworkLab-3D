@@ -161,3 +161,7 @@ Available at `/#/lab/stp`. Four redundant switches, configurable priorities and 
 ## Practical 26 — Rapid STP and Port Roles
 
 Available at `/#/lab/rstp`. Four-switch staged failover, alternate-root promotion, independent proposal/agreement illustration with generated RSTP BPDU frames, classic STP timing comparison and separate shared-segment backup-port example. Illustrative timers, not a full RSTP state machine or live network.
+
+## Practical 27 — EtherChannel & LACP
+
+Available at `/#/lab/etherchannel`. Three physical members with separate 3D paths, active/passive/static modes, simplified member selection and min-links, generated LACPDU bytes and CRC32, deterministic per-flow hash, capacity and failure comparison. Illustrative protocol snapshots, no real traffic or live CLI.
