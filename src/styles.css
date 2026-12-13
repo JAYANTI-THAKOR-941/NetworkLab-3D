@@ -80,3 +80,6 @@
 
 /* Practical 25 */
 .stp-costs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.stp-costs label{display:flex;flex-direction:column;gap:5px;font-size:12px}.stp-costs select{min-width:90px}
+
+/* Practical 26 */
+.rstp-backup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#f0f5e9;padding:12px;border-radius:8px}.rstp-backup svg{width:100%}.rstp-backup label{display:block;margin:8px 0}@media(max-width:650px){.rstp-backup{grid-template-columns:1fr}}

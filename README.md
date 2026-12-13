@@ -157,3 +157,7 @@ Available at `/#/lab/inter-vlan`. Router-on-a-Stick and Layer 3 SVI modes, six P
 ## Practical 25 — Spanning Tree Protocol
 
 Available at `/#/lab/stp`. Four redundant switches, configurable priorities and path costs, calculated classic STP steady-state roles, illustrative configuration BPDU bytes and Ethernet FCS, bounded broadcast-loop demonstration and before/after link-failure comparison. Single VLAN, no full convergence timer or live device simulation.
+
+## Practical 26 — Rapid STP and Port Roles
+
+Available at `/#/lab/rstp`. Four-switch staged failover, alternate-root promotion, independent proposal/agreement illustration with generated RSTP BPDU frames, classic STP timing comparison and separate shared-segment backup-port example. Illustrative timers, not a full RSTP state machine or live network.

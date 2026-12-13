@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {settings,recovery,backupExample,links} from '../src/engine/rstp.js';
+test('alternate promotion and convergence',()=>{const j=recovery(settings());assert.ok(j.changed.includes('S3-S4'));assert.ok(j.events.some(e=>e.label==='PROMOTE'));assert.equal(j.time,1);assert.equal(recovery({...settings(),rapid:false}).time,30);});
+test('all single failures and handshake frames',()=>{for(const l of links){const j=recovery({...settings(),failed:l.id});assert.equal(j.after.forwarding.length,3);assert.deepEqual(j.events.at(-1).active.slice().sort(),j.after.forwarding.slice().sort());assert.ok(j.handshake.filter(e=>e.bpdu).every(e=>e.bpdu.valid&&e.bpdu.body.length===36));}});
+test('backup role',()=>{assert.equal(backupExample()[1].role,'Backup');assert.equal(backupExample(192)[0].role,'Backup');assert.equal(backupExample(128,128,true)[1].role,'Designated');});
