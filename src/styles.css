@@ -53,3 +53,6 @@
 
 /* Practical 14 */
 .ipv6-hextets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.ipv6-hextets>div{padding:10px;background:#f0f5e9;border:1px solid var(--border);border-radius:8px;min-width:0}.ipv6-hextets b,.ipv6-hextets small{display:block}.ipv6-hextets b{font:700 22px monospace;color:#376e47;margin:5px 0}.ipv6-nibbles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:1px;margin:6px 0}.ipv6-nibbles span{font:700 10px monospace;text-align:center;padding:4px 0}.ipv6-nibbles .network{background:#a9ce75;color:#23452c}.ipv6-nibbles .host{background:#dce3d9;color:#4b6050}@media(max-width:760px){.ipv6-hextets{grid-template-columns:repeat(2,minmax(0,1fr))}.ipv6-nibbles span{font-size:9px}}
+
+/* Practical 15: NDP address and packet inspection */
+.nt-details .room-table td{overflow-wrap:anywhere}.studio-lesson .byte-dump{white-space:pre-wrap;overflow-wrap:anywhere}

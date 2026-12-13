@@ -113,3 +113,7 @@ Available at `/#/lab/vlsm`. Five editable department endpoint counts, largest-fi
 ## Practical 14 — IPv6 Addressing
 
 Available at `/#/lab/ipv6`. IPv6 parser (including mixed dotted suffix), expanded/compressed address, prefix and address type visualization, six-PC routed 3D demo, link-local scope and missing default route faults, computed IPv6/ICMPv6 echo bytes/checksum and Hop Limit. Documentation addresses only; fixed routes and assumed neighbor entries. No live traffic or NDP/SLAAC yet.
+
+## Practical 15 — IPv6 Neighbor Discovery & SLAAC
+
+Available at `/#/lab/ndp`. Four PCs, a switch and router, link-local and SLAAC DAD, RS/RA, solicited-node multicast, NS/NA, neighbor cache and local ping. Six scenarios with computed ICMPv6 checksums, simulated capture and step-by-step 3D links. Fixed IID and simplified timers; no live configuration or full NUD.
