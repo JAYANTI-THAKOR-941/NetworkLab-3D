@@ -59,3 +59,6 @@
 
 /* Practical 17 virtual console */
 .icmp-command{display:flex;align-items:center;gap:8px;background:#192820;color:#bce28a;padding:12px;border-radius:8px;flex-wrap:wrap;font-family:monospace}.icmp-command input{flex:1;min-width:160px;background:#22372b;color:white;border:1px solid #516f54;border-radius:5px;padding:10px;font:inherit}.icmp-console{background:#192820;color:#e1efda;border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace;min-height:100px}
+
+/* Practical 18: hop results */
+.trace-hops{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.trace-hops span{padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600}.trace-known{background:#e4efd4;color:#376e47}.trace-unknown{background:#e9eae5;color:#667168}

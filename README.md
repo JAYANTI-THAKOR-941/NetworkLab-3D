@@ -125,3 +125,7 @@ Available at `/#/lab/arp`. Six PCs across two LANs, independent router-interface
 ## Practical 17 — ICMP Ping
 
 Available at `/#/lab/icmp`. Virtual ping parser restricted to lab addresses, four PCs, two switches, three routers, actual IPv4 and ICMP bytes/checksums, TTL expiration and quoted ICMP error messages, modeled RTT, loss and timeout. No real commands or network traffic. Fixed routes and neighbor entries.
+
+## Practical 18 — Traceroute & TTL
+
+Available at `/#/lab/traceroute`. Virtual Windows-style ICMP tracert with three probes per TTL, bidirectional 3D router path, generated IPv4/ICMP checksums, hop table, silent-router, delay, partial-loss, no-route and destination-silence cases. Fixed topology and simulated RTT; no real network commands or DNS.
