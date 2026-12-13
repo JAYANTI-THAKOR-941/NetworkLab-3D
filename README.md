@@ -121,3 +121,7 @@ Available at `/#/lab/ndp`. Four PCs, a switch and router, link-local and SLAAC D
 ## Practical 16 — ARP Request & Reply
 
 Available at `/#/lab/arp`. Six PCs across two LANs, independent router-interface caches, broadcast/unicast animations, cold/warm cache tests, gateway and offline destination faults, computed 28-byte ARP payload and 64-byte Ethernet frame including CRC32 FCS. IPv4 data forwarding is conceptual. No live traffic, retry timers, cache aging or switch learning.
+
+## Practical 17 — ICMP Ping
+
+Available at `/#/lab/icmp`. Virtual ping parser restricted to lab addresses, four PCs, two switches, three routers, actual IPv4 and ICMP bytes/checksums, TTL expiration and quoted ICMP error messages, modeled RTT, loss and timeout. No real commands or network traffic. Fixed routes and neighbor entries.
