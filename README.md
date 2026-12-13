@@ -225,3 +225,7 @@ Available at `/#/lab/udp`. Connectionless datagrams, configurable ports and payl
 ## Practical 42 — DNS Resolution
 
 Available at `/#/lab/dns`. Synthetic DNS hierarchy, recursive/iterative exchanges, A/AAAA/CNAME, referrals, positive and negative cache TTL, NXDOMAIN/NODATA/SERVFAIL, actual uncompressed DNS and UDP/IPv4 message bytes. No live DNS queries or DNSSEC.
+
+## Practical 43 — DHCP DORA Process
+
+Available at `/#/lab/dhcp`. Five clients, sequential DORA, configurable pool and lease time, address exhaustion, renewal/rebinding, release, expiry, server outage and NAK. Generated DHCP/UDP/IPv4/Ethernet messages; simulated single LAN and manual lease timers.
