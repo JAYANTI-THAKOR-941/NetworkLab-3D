@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey,datagram,inspect} from '../src/engine/udp.js';
+test('normal and fault delivery',()=>{const c=defaults();assert.equal(journey(c).unique,5);assert.equal(journey({...c,scenario:'loss'}).unique,4);assert.deepEqual(journey({...c,scenario:'reorder'}).received.map(x=>x.i),[1,3,2,4,5]);assert.equal(journey({...c,scenario:'duplicate'}).received.length,6);});
+test('checksum on and off',()=>{const c=defaults();assert.equal(datagram(c,1).valid,true);assert.equal(datagram(c,1,true).valid,false);assert.equal(datagram({...c,checksumEnabled:false},1,true).valid,true);assert.equal(journey({...c,scenario:'corrupt',checksumEnabled:false}).received.filter(x=>!x.exact).length,1);});
+test('closed and filtered',()=>{const c=defaults();assert.equal(journey({...c,scenario:'closed'}).errors,5);assert.equal(journey({...c,scenario:'filtered'}).errors,0);});

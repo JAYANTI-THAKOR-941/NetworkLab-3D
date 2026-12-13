@@ -217,3 +217,7 @@ Available at `/#/lab/tcp-reliability`. Byte segmentation, fixed sliding window, 
 ## Practical 40 — TCP Connection Termination
 
 Available at `/#/lab/tcp-termination`. Client/server active close, FIN/ACK, half-close remaining data, simultaneous close, lost FIN and final ACK, TIME_WAIT and RST abort. Generated TCP/IPv4/Ethernet frames and state snapshots; illustrative timers and no live sockets.
+
+## Practical 41 — UDP Communication
+
+Available at `/#/lab/udp`. Connectionless datagrams, configurable ports and payload, generated UDP/IPv4/Ethernet headers, checksum validation and optional IPv4 zero checksum, loss/reorder/duplicate/corruption, ICMP port unreachable and TCP comparison. Synthetic LAN only; no live sockets.
