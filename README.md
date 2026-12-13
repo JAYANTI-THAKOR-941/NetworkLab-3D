@@ -193,3 +193,7 @@ Available at `/#/lab/ospf`. Area 0 point-to-point topology, configurable symmetr
 ## Practical 34 — OSPF Neighbor and DR/BDR
 
 Available at `/#/lab/ospf-election`. Five-router broadcast Ethernet segment, persistent DR/BDR roles, interface priority and router ID tie-break, late join non-preemption, BDR promotion, neighbor matrix, illustrative neighbor state walkthrough and generated OSPF Hello checksums. Simplified converged election model, not full distributed RFC implementation or real traffic.
+
+## Practical 35 — RIP Fundamentals
+
+Available at `/#/lab/rip`. Synchronous distance-vector rounds, hop count and metric 16, split horizon/poisoned reverse comparison, failure and count-to-infinity, generated RIPv2 UDP/IPv4 packets, dynamic route tables and bidirectional ping. Simplified teaching model rather than full asynchronous RIP timer/state implementation.
