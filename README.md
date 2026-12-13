@@ -101,3 +101,7 @@ Available at `/#/lab/ipv4`. Six editable hosts, two LANs and fixed connected rou
 ## Practical 11 — Binary & Decimal Conversion
 
 Available at `/#/lab/binary`. Interactive 3D 32-bit switch board with accessible 2D controls, IPv4 input, selected octet conversion using place weights or repeated division, prefix-mask AND preview and 12 scored practice questions. The bit board is a conceptual representation; calculations are exact.
+
+## Practical 12 — Subnet Masks & CIDR
+
+Available at `/#/lab/subnet`. IPv4 prefix calculator /0–/32, network/host bit highlighting, AND walkthrough, same-prefix comparison, equal-sized subnet splitting with paginated interactive 3D blocks and eight practice questions. /31 is interpreted as a point-to-point link and /32 as a single address. Address counts are mathematical; no live packets or host assignment.
