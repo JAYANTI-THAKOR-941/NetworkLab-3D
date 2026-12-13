@@ -153,3 +153,7 @@ Available at `/#/lab/trunking`. Two static trunk endpoints, six editable access 
 ## Practical 24 — Inter-VLAN Routing
 
 Available at `/#/lab/inter-vlan`. Router-on-a-Stick and Layer 3 SVI modes, six PCs, configurable gateway/interface/trunk conditions, ARP and bidirectional ICMP simulation, computed tagged/untagged Ethernet frames, routing and TTL inspection, and generated read-only Cisco configuration reference. Fixed connected routes, no real CLI or live traffic.
+
+## Practical 25 — Spanning Tree Protocol
+
+Available at `/#/lab/stp`. Four redundant switches, configurable priorities and path costs, calculated classic STP steady-state roles, illustrative configuration BPDU bytes and Ethernet FCS, bounded broadcast-loop demonstration and before/after link-failure comparison. Single VLAN, no full convergence timer or live device simulation.

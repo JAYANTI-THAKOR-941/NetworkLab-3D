@@ -77,3 +77,6 @@
 
 /* Practical 23 */
 .trunk-allowed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.trunk-allowed b{width:100%}.trunk-fields{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.trunk-fields>div{flex:1 1 80px;padding:10px;border-radius:6px;background:#e2eed9;color:#376e47}.trunk-fields>div.tag-field{background:#95c11f;color:#294932}.trunk-fields small,.trunk-fields b{display:block;font-size:12px}
+
+/* Practical 25 */
+.stp-costs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.stp-costs label{display:flex;flex-direction:column;gap:5px;font-size:12px}.stp-costs select{min-width:90px}

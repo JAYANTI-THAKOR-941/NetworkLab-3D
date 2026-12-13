@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,compute,journey,links} from '../src/engine/stp.js';
+test('root election and forwarding tree',()=>{const c=defaults(),p=compute(c);assert.equal(p.roots.S4,'S1');assert.equal(p.forwarding.length,3);assert.equal(p.blocked.length,2);assert.equal(journey(c).looping,false);assert.deepEqual(journey(c).counts,{P1:0,P2:1,P3:1,P4:1});c.priorities.S4=4096;assert.equal(compute(c).roots.S1,'S4');});
+test('failover and loops',()=>{for(const l of links){const c={...defaults(),failed:l.id};const j=journey(c);assert.equal(j.plan.forwarding.length,3);assert.equal(j.looping,false);assert.equal(j.counts.P4,1);}assert.equal(journey({...defaults(),enabled:false}).looping,true);});
+test('BPDU generation',()=>{const j=journey(defaults());assert.ok(j.events.filter(e=>e.bpdu).every(e=>e.bpdu.valid&&e.bpdu.body.length===35&&e.bpdu.frame.length===64));});
