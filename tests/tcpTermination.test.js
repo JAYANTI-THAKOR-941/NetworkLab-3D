@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey,scenarios} from '../src/engine/tcpTermination.js';
+test('normal four-way close',()=>{const j=journey(defaults());assert.deepEqual(j.captures.map(x=>x.p.flags),[17,16,17,16]);assert.deepEqual(j.states,{C:'CLOSED',T:'CLOSED'});assert.equal(j.time,60);});
+test('both initiators, loss, half-close and wraparound',()=>{for(const scenario of Object.keys(scenarios))for(const initiator of ['C','T']){const j=journey({...defaults(),scenario,initiator,clientSeq:4294967295,serverSeq:4294967295});assert.deepEqual(j.states,{C:'CLOSED',T:'CLOSED'});assert.ok(j.captures.every(x=>x.p.valid));if(scenario==='half')assert.equal(j.received,32);if(scenario==='reset')assert.equal(j.time,0);}});

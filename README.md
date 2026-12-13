@@ -213,3 +213,7 @@ Available at `/#/lab/tcp-handshake`. Configurable ports and 32-bit initial seque
 ## Practical 39 — TCP Reliability and Retransmission
 
 Available at `/#/lab/tcp-reliability`. Byte segmentation, fixed sliding window, cumulative ACK, out-of-order buffering, exact reassembly, duplicate suppression, three-duplicate-ACK fast retransmit and illustrative RTO, generated TCP/IPv4/Ethernet frames. No full congestion control or live sockets.
+
+## Practical 40 — TCP Connection Termination
+
+Available at `/#/lab/tcp-termination`. Client/server active close, FIN/ACK, half-close remaining data, simultaneous close, lost FIN and final ACK, TIME_WAIT and RST abort. Generated TCP/IPv4/Ethernet frames and state snapshots; illustrative timers and no live sockets.
