@@ -1,0 +1,20 @@
+import {cidrInfo,numberToIP,ipToNumber} from './cidr.js';
+export const departments=[{id:'sales',name:'Sales',hosts:60},{id:'it',name:'IT',hosts:28},{id:'hr',name:'HR',hosts:12},{id:'finance',name:'Finance',hosts:6},{id:'admin',name:'Admin',hosts:4}];
+export function requirement(hosts){if(!Number.isInteger(hosts)||hosts<1||hosts>2**32-3)throw Error('Invalid endpoint count');const needed=hosts+3;const block=2**Math.ceil(Math.log2(needed));return {block,prefix:32-Math.log2(block),needed,usable:block-2};}
+export function allocateVlsm(ip,prefix,requests){
+ const parent=cidrInfo(ip,prefix);if(!Array.isArray(requests)||!requests.length||new Set(requests.map(r=>r.id)).size!==requests.length)throw Error('Invalid departments');
+ const sorted=requests.map(r=>({...r,...requirement(r.hosts)})).sort((a,b)=>b.block-a.block||b.hosts-a.hosts);
+ let cursor=parent.start;const allocations=[],events=[];
+ events.push({title:'Sort largest requirements first',detail:'Har department ke end devices ke saath ek gateway IP reserve karo. Network aur broadcast addresses bhi count karo.',fields:[['Parent',parent.network+'/'+prefix],['Sorted order',sorted.map(r=>r.name).join(' → ')],['Required blocks',sorted.map(r=>r.block).join(' + ')]]});
+ for(const r of sorted){
+  const start=Math.ceil(cursor/r.block)*r.block,end=start+r.block-1;
+  if(end>parent.end){allocations.push({...r,allocated:false});events.push({title:r.name+' · insufficient address space',detail:'Next aligned block parent network ke andar fit nahi hota. Larger parent network choose karo ya host requirements revise karo.',fields:[['Required block',r.block],['Remaining addresses',Math.max(0,parent.end-cursor+1)]]});continue;}
+  const c=cidrInfo(numberToIP(start),r.prefix),entry={...r,...c,allocated:true,gateway:numberToIP(start+1),clientFirst:numberToIP(start+2),clientLast:c.last,spare:c.usable-r.hosts-1};
+  allocations.push(entry);cursor=end+1;
+  events.push({title:'Allocate '+r.name+' · /'+r.prefix,detail:'Smallest power-of-two block choose karo jo end devices, gateway, network aur broadcast addresses fit kare. Largest-first allocation keeps block boundaries aligned.',fields:[['End devices',r.hosts],['Required addresses',r.needed],['Block size',r.block],['Subnet',c.network+'/'+r.prefix],['Gateway',entry.gateway],['Client range',entry.clientFirst+' – '+entry.clientLast],['Broadcast',c.broadcast],['Spare client capacity',entry.spare]]});
+ }
+ const used=allocations.filter(r=>r.allocated).reduce((s,r)=>s+r.block,0),required=sorted.reduce((s,r)=>s+r.block,0),fixed=sorted[0].block*sorted.length;
+ return {parent,allocations,events,used,required,remaining:parent.total-used,success:allocations.every(r=>r.allocated),fixed,savings:fixed-required};
+}
+export function companyTopology(plan){const rows=plan.allocations.filter(r=>r.allocated),nodes=[{id:'R',label:'Core router',kind:'router',position:[0,0,-2.8]}],links=[];rows.forEach((r,i)=>{const x=(i-(rows.length-1)/2)*3.7;nodes.push({id:r.id+'-sw',label:r.name+' switch',kind:'switch',position:[x,0,0]},{id:r.id+'-pc',label:r.name+' PC',kind:'pc',position:[x,0,2.2],ip:r.clientFirst});links.push({id:r.id+'-access',a:r.id+'-pc',b:r.id+'-sw'},{id:r.id+'-uplink',a:r.id+'-sw',b:'R'});});return {type:'MAN',mode:'vlsm',nodes,links,sites:[]};}
+export function demoPath(plan,source,dest){const a=plan.allocations.find(r=>r.id===source&&r.allocated),b=plan.allocations.find(r=>r.id===dest&&r.allocated);if(!a||!b||a.id===b.id)return [];const ids=[a.id+'-pc',a.id+'-sw','R',b.id+'-sw',b.id+'-pc'];return ids.slice(0,-1).map((from,i)=>({kind:'link',at:from,to:ids[i+1],edge:i===0?a.id+'-access':i===1?a.id+'-uplink':i===2?b.id+'-uplink':b.id+'-access',label:'IP PACKET',title:from+' → '+ids[i+1],detail:i===2?'Router matches destination subnet and forwards through the correct department interface; TTL decreases by one.':i===0?'Source PC sends to its reserved gateway MAC (assumed resolved).':'Switch forwards the Ethernet frame toward its next hop.',fields:[['Source IP',a.clientFirst],['Destination IP',b.clientFirst],['TTL',i>=2?63:64]]}));}

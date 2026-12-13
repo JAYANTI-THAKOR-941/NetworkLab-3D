@@ -105,3 +105,7 @@ Available at `/#/lab/binary`. Interactive 3D 32-bit switch board with accessible
 ## Practical 12 — Subnet Masks & CIDR
 
 Available at `/#/lab/subnet`. IPv4 prefix calculator /0–/32, network/host bit highlighting, AND walkthrough, same-prefix comparison, equal-sized subnet splitting with paginated interactive 3D blocks and eight practice questions. /31 is interpreted as a point-to-point link and /32 as a single address. Address counts are mathematical; no live packets or host assignment.
+
+## Practical 13 — VLSM Subnetting
+
+Available at `/#/lab/vlsm`. Five editable department endpoint counts, largest-first aligned allocation with one reserved gateway per LAN, address-space visualization, step walkthrough, insufficient-capacity scenarios and representative 3D routed department LANs. No live traffic or device configuration; IPv4 arithmetic is exact.
