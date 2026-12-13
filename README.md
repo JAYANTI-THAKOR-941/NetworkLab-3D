@@ -197,3 +197,7 @@ Available at `/#/lab/ospf-election`. Five-router broadcast Ethernet segment, per
 ## Practical 35 — RIP Fundamentals
 
 Available at `/#/lab/rip`. Synchronous distance-vector rounds, hop count and metric 16, split horizon/poisoned reverse comparison, failure and count-to-infinity, generated RIPv2 UDP/IPv4 packets, dynamic route tables and bidirectional ping. Simplified teaching model rather than full asynchronous RIP timer/state implementation.
+
+## Practical 36 — EIGRP Fundamentals
+
+Available at `/#/lab/eigrp`. Classic composite metric with common bandwidth and configurable WAN delays, matching-AS neighbors, generated Hello packets, successor and feasibility condition, staged link failure with local repair versus conceptual Query/Reply, and bidirectional ICMP. Converged model, not full distributed DUAL or real traffic.

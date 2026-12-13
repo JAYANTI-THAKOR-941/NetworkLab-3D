@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,metric,model,journey,hello} from '../src/engine/eigrp.js';
+test('metric and feasibility',()=>{const c=defaults(),x=model(c).R1.C;assert.equal(metric(100000,30),33280);assert.equal(x.successor.peer,'R3');assert.equal(x.rows.find(r=>r.peer==='R2').role,'Feasible successor');assert.equal(journey(c).transition,'Feasible successor promoted');assert.equal(journey(c).result.success,true);});
+test('query without feasible successor',()=>{const c=defaults();c.delay={'R1-R2':40,'R2-R3':40,'R1-R3':10};assert.equal(journey(c).transition,'Active / Query–Reply');assert.equal(journey(c).result.success,true);});
+test('hello and partition',()=>{const c=defaults();assert.equal(hello(c,'R1','R2').valid,true);c.as.R2=200;assert.equal(journey(c).result.success,false);});
