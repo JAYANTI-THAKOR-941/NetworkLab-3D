@@ -237,3 +237,7 @@ Available at `/#/lab/http`. GET, HEAD and POST, synthetic HTML/JSON resources, H
 ## Practical 45 — HTTPS and TLS
 
 Available at `/#/lab/tls`. TLS 1.3 conceptual handshake and certificate failure scenarios, independent browser Web Crypto ECDH/HKDF/AES-GCM demonstration with real authentication rejection, HTTP cleartext comparison and TCP capture. No actual TLS session, X.509 chain validation or TLS record encoding.
+
+## Practical 46 — NAT and PAT
+
+Available at `/#/lab/nat`. Static, dynamic and PAT mappings, multiple clients, address/port exhaustion, timeout and reverse translation, generated IPv4/UDP/Ethernet frames, Cisco reference. Simplified endpoint-independent UDP model, not a firewall or live router.
