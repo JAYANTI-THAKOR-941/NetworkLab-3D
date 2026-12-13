@@ -189,3 +189,7 @@ Available at `/#/lab/floating-routes`. Same-prefix AD selection, primary and bac
 ## Practical 33 — Single-Area OSPFv2
 
 Available at `/#/lab/ospf`. Area 0 point-to-point topology, configurable symmetric costs and Hello/dead intervals, passive/disabled adjacency conditions, generated IPv4/OSPF Hello checksums, conceptual router-LSA flooding, component LSDB, Dijkstra SPF, remote LAN route installation and bidirectional ICMP. Converged educational model, no real protocol timers or complete wire-format LSA implementation.
+
+## Practical 34 — OSPF Neighbor and DR/BDR
+
+Available at `/#/lab/ospf-election`. Five-router broadcast Ethernet segment, persistent DR/BDR roles, interface priority and router ID tie-break, late join non-preemption, BDR promotion, neighbor matrix, illustrative neighbor state walkthrough and generated OSPF Hello checksums. Simplified converged election model, not full distributed RFC implementation or real traffic.
