@@ -117,3 +117,7 @@ Available at `/#/lab/ipv6`. IPv6 parser (including mixed dotted suffix), expande
 ## Practical 15 — IPv6 Neighbor Discovery & SLAAC
 
 Available at `/#/lab/ndp`. Four PCs, a switch and router, link-local and SLAAC DAD, RS/RA, solicited-node multicast, NS/NA, neighbor cache and local ping. Six scenarios with computed ICMPv6 checksums, simulated capture and step-by-step 3D links. Fixed IID and simplified timers; no live configuration or full NUD.
+
+## Practical 16 — ARP Request & Reply
+
+Available at `/#/lab/arp`. Six PCs across two LANs, independent router-interface caches, broadcast/unicast animations, cold/warm cache tests, gateway and offline destination faults, computed 28-byte ARP payload and 64-byte Ethernet frame including CRC32 FCS. IPv4 data forwarding is conceptual. No live traffic, retry timers, cache aging or switch learning.
