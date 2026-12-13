@@ -50,3 +50,6 @@
 
 /* Practical 13 */
 .vlsm-number{width:105px;padding:8px;border:1px solid var(--border);border-radius:6px;background:white;color:#25462c}.vlsm-bar{display:flex;height:28px;overflow:hidden;border-radius:7px;margin:12px 0;gap:1px;background:#e4eadd}.vlsm-bar>div{flex-shrink:1;min-width:0}.vlsm-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;margin:12px 0}.vlsm-legend span{display:flex;align-items:center;gap:5px}.vlsm-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+
+/* Practical 14 */
+.ipv6-hextets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.ipv6-hextets>div{padding:10px;background:#f0f5e9;border:1px solid var(--border);border-radius:8px;min-width:0}.ipv6-hextets b,.ipv6-hextets small{display:block}.ipv6-hextets b{font:700 22px monospace;color:#376e47;margin:5px 0}.ipv6-nibbles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:1px;margin:6px 0}.ipv6-nibbles span{font:700 10px monospace;text-align:center;padding:4px 0}.ipv6-nibbles .network{background:#a9ce75;color:#23452c}.ipv6-nibbles .host{background:#dce3d9;color:#4b6050}@media(max-width:760px){.ipv6-hextets{grid-template-columns:repeat(2,minmax(0,1fr))}.ipv6-nibbles span{font-size:9px}}

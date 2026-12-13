@@ -109,3 +109,7 @@ Available at `/#/lab/subnet`. IPv4 prefix calculator /0–/32, network/host bit 
 ## Practical 13 — VLSM Subnetting
 
 Available at `/#/lab/vlsm`. Five editable department endpoint counts, largest-first aligned allocation with one reserved gateway per LAN, address-space visualization, step walkthrough, insufficient-capacity scenarios and representative 3D routed department LANs. No live traffic or device configuration; IPv4 arithmetic is exact.
+
+## Practical 14 — IPv6 Addressing
+
+Available at `/#/lab/ipv6`. IPv6 parser (including mixed dotted suffix), expanded/compressed address, prefix and address type visualization, six-PC routed 3D demo, link-local scope and missing default route faults, computed IPv6/ICMPv6 echo bytes/checksum and Hop Limit. Documentation addresses only; fixed routes and assumed neighbor entries. No live traffic or NDP/SLAAC yet.
