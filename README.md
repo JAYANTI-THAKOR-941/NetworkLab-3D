@@ -149,3 +149,7 @@ Available at `/#/lab/vlan-access`. Six PCs, one access switch, editable VLAN dat
 ## Practical 23 — 802.1Q Trunking
 
 Available at `/#/lab/trunking`. Two static trunk endpoints, six editable access ports, native and allowed VLANs, tagged/untagged wire frames with computed CRC32, native mismatch and shutdown scenarios, and limited virtual trunk CLI. Fixed VLANs 1,10,20,30 and simplified data plane; no real CLI, STP, DTP or live traffic.
+
+## Practical 24 — Inter-VLAN Routing
+
+Available at `/#/lab/inter-vlan`. Router-on-a-Stick and Layer 3 SVI modes, six PCs, configurable gateway/interface/trunk conditions, ARP and bidirectional ICMP simulation, computed tagged/untagged Ethernet frames, routing and TTL inspection, and generated read-only Cisco configuration reference. Fixed connected routes, no real CLI or live traffic.
