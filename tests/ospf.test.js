@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,spf,routes,journey,helloPacket} from '../src/engine/ospf.js';
+test('SPF and LAN cost',()=>{const c=defaults();assert.deepEqual(spf(c,'R1').paths.R3,['R1','R2','R3']);assert.equal(routes(c).all.R1.find(r=>r.network==='172.16.10.0').cost,21);c.costs['R1-R3']=5;assert.deepEqual(spf(c,'R1').paths.R3,['R1','R3']);});
+test('failure and partition',()=>{const c=defaults();c.down=['R2-R3'];assert.equal(journey(c).result.success,true);assert.deepEqual(spf(c,'R1').paths.R3,['R1','R3']);c.down.push('R1-R3');assert.equal(journey(c).result.success,false);assert.equal(spf(c,'R1').lsdb.length,2);});
+test('hello checksum and mismatch',()=>{const c=defaults();assert.equal(helloPacket(c,'R1','R2',true).valid,true);c.hello.R2=30;assert.equal(spf(c,'R1').distance.R2,Infinity);});

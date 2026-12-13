@@ -185,3 +185,7 @@ Available at `/#/lab/static-routes`. Editable IOS-inspired transactional route C
 ## Practical 32 — Floating Static Routes
 
 Available at `/#/lab/floating-routes`. Same-prefix AD selection, primary and backup paths in both directions, staged link failure and restoration, missing return backup, remote failure limitation, generated Cisco configuration and ICMP frames. Immediate modeled route recomputation; no real failover timing or IP SLA.
+
+## Practical 33 — Single-Area OSPFv2
+
+Available at `/#/lab/ospf`. Area 0 point-to-point topology, configurable symmetric costs and Hello/dead intervals, passive/disabled adjacency conditions, generated IPv4/OSPF Hello checksums, conceptual router-LSA flooding, component LSDB, Dijkstra SPF, remote LAN route installation and bidirectional ICMP. Converged educational model, no real protocol timers or complete wire-format LSA implementation.
