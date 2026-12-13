@@ -169,3 +169,7 @@ Available at `/#/lab/etherchannel`. Three physical members with separate 3D path
 ## Practical 28 — CDP & LLDP
 
 Available at `/#/lab/discovery`. Mixed-vendor discovery, independent protocol controls, link-local advertisements with generated TLVs and checksums, persistent neighbor tables and simulated periodic refresh/holdtime aging. Fixed topology and simplified timers; no real CLI or network traffic.
+
+## Practical 29 — Switch Port Security
+
+Available at `/#/lab/port-security`. Two secure access ports, interchangeable PCs, dynamic/sticky/static source MAC authorization, max-address limits, cross-port violations, protect/restrict/shutdown, counters and simulated manual recovery. Generated teaching frames and CRC32; no real traffic or live IOS CLI.
