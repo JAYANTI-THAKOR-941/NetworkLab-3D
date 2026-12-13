@@ -40,7 +40,7 @@ export function operate(previous,action){
  function wire(type,options={}){
   const q=build(s,p,type,xid,options),reply=['OFFER','ACK','NAK'].includes(type),from=reply?'D':p,to=reply?p:'D',drop=!s.online;captures.push({type,from,to,packet:q,drop});
   add('link',from,type+' · '+from+' → S','UDP ports '+(reply?'67 → 68':'68 → 67')+'. '+(options.unicast?'Unicast':'Broadcast')+' DHCP message.',[['XID','0x'+xid.toString(16)],['Source IP',q.src],['Destination IP',q.dst],['yiaddr',q.offered]],{to:'S',edge:reply?'S-D':p+'-S',label:type,packet:q});
-  if(drop){add('error','S','DHCP server unavailable','Client broadcast reaches local switch, but server is disconnected.',[],{label:'DROP',packet:q});return false;}
+  if(drop){add('error','S','DHCP server unavailable','Client request reaches local switch, but server is disconnected.',[],{label:'DROP',packet:q});return false;}
   const targets=options.unicast?[to]:reply?clients:[...clients.filter(x=>x!==p),'D'];
   add('link','S',type+' · switch '+(options.unicast?'unicast':'broadcast'),'Other clients ignore transactions not matching their client identity and XID.',[],{to,targets,edges:targets.map(x=>x==='D'?'S-D':x+'-S'),label:type,packet:q});return true;
  }
@@ -52,7 +52,7 @@ export function operate(previous,action){
   if(s.clock<old.t1)return finish('T1 not reached; advance simulated clock',p);
   add('decision',p,rebinding?'REBINDING at T2':'RENEWING at T1','Client retains address until expiration. At T2 request is broadcast; at T1 it is unicast to original server.',[['IP',old.ip]],{label:rebinding?'T2':'T1'});
   if(!wire('REQUEST',{ciaddr:old.ip,unicast:!rebinding}))return finish('No renewal reply; lease retained until expiry',p);
-  wire('ACK',{ciaddr:old.ip,offered:old.ip,unicast:!rebinding});return bind(old.ip,'Renewed');
+  wire('ACK',{ciaddr:old.ip,offered:old.ip,unicast:true});return bind(old.ip,'Renewed');
  }
  if(action.type!=='discover'&&action.type!=='nak')throw Error('Unsupported action');
  if(old)return finish('Existing server lease; renew, release or wait for expiry',p);
