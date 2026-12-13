@@ -229,3 +229,7 @@ Available at `/#/lab/dns`. Synthetic DNS hierarchy, recursive/iterative exchange
 ## Practical 43 — DHCP DORA Process
 
 Available at `/#/lab/dhcp`. Five clients, sequential DORA, configurable pool and lease time, address exhaustion, renewal/rebinding, release, expiry, server outage and NAK. Generated DHCP/UDP/IPv4/Ethernet messages; simulated single LAN and manual lease timers.
+
+## Practical 44 — HTTP Request and Response
+
+Available at `/#/lab/http`. GET, HEAD and POST, synthetic HTML/JSON resources, HTTP status and headers, UTF-8 Content-Length, TCP segmentation and acknowledgment, connection refused and application timeout, actual generated HTTP/TCP/IPv4/Ethernet bytes. No real requests or persistent enrollment.
