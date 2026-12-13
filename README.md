@@ -221,3 +221,7 @@ Available at `/#/lab/tcp-termination`. Client/server active close, FIN/ACK, half
 ## Practical 41 — UDP Communication
 
 Available at `/#/lab/udp`. Connectionless datagrams, configurable ports and payload, generated UDP/IPv4/Ethernet headers, checksum validation and optional IPv4 zero checksum, loss/reorder/duplicate/corruption, ICMP port unreachable and TCP comparison. Synthetic LAN only; no live sockets.
+
+## Practical 42 — DNS Resolution
+
+Available at `/#/lab/dns`. Synthetic DNS hierarchy, recursive/iterative exchanges, A/AAAA/CNAME, referrals, positive and negative cache TTL, NXDOMAIN/NODATA/SERVFAIL, actual uncompressed DNS and UDP/IPv4 message bytes. No live DNS queries or DNSSEC.
