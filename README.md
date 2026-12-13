@@ -233,3 +233,7 @@ Available at `/#/lab/dhcp`. Five clients, sequential DORA, configurable pool and
 ## Practical 44 — HTTP Request and Response
 
 Available at `/#/lab/http`. GET, HEAD and POST, synthetic HTML/JSON resources, HTTP status and headers, UTF-8 Content-Length, TCP segmentation and acknowledgment, connection refused and application timeout, actual generated HTTP/TCP/IPv4/Ethernet bytes. No real requests or persistent enrollment.
+
+## Practical 45 — HTTPS and TLS
+
+Available at `/#/lab/tls`. TLS 1.3 conceptual handshake and certificate failure scenarios, independent browser Web Crypto ECDH/HKDF/AES-GCM demonstration with real authentication rejection, HTTP cleartext comparison and TCP capture. No actual TLS session, X.509 chain validation or TLS record encoding.
