@@ -181,3 +181,7 @@ Available at `/#/lab/routing-table`. Editable static routes, automatic connected
 ## Practical 31 — Static and Default Routes
 
 Available at `/#/lab/static-routes`. Editable IOS-inspired transactional route CLI, three routers and four endpoint LANs, bidirectional ICMP echo simulation, missing return route and gateway faults, interface failure and TTL loops. Fixed direct next hops and pre-resolved ARP; no live traffic or device CLI.
+
+## Practical 32 — Floating Static Routes
+
+Available at `/#/lab/floating-routes`. Same-prefix AD selection, primary and backup paths in both directions, staged link failure and restoration, missing return backup, remote failure limitation, generated Cisco configuration and ICMP frames. Immediate modeled route recomputation; no real failover timing or IP SLA.
