@@ -205,3 +205,7 @@ Available at `/#/lab/eigrp`. Classic composite metric with common bandwidth and 
 ## Practical 37 — First Hop Redundancy
 
 Available at `/#/lab/fhrp`. Two gateways and four clients, HSRP v1/VRRP v2 stable-state election, GLBP conceptual AVG/AVF sharing, virtual IP/MAC and ARP cache, priority/preemption, uplink tracking and staged failure/restoration. Generated ARP/Ethernet/ICMP bytes; FHRP control messages, timers and GLBP state transitions are conceptual, not live protocol implementations.
+
+## Practical 38 — TCP Three-Way Handshake
+
+Available at `/#/lab/tcp-handshake`. Configurable ports and 32-bit initial sequences, SYN/SYN-ACK/ACK states, generated TCP/IP/Ethernet bytes, retransmission and failure scenarios, packet capture and header inspector. Fixed LAN and simplified timers, no live sockets or application data.

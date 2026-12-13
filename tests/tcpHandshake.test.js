@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey,increment} from '../src/engine/tcpHandshake.js';
+test('normal handshake and wrap',()=>{const c={...defaults(),clientISN:4294967295};const j=journey(c);assert.equal(j.result,'established');assert.equal(increment(c.clientISN),0);assert.deepEqual(j.captures.map(p=>[p.flags,p.seq,p.ack]),[[2,4294967295,0],[18,5000,0],[16,0,5001]]);assert.ok(j.captures.every(p=>p.valid));});
+test('single loss recovery',()=>{for(const scenario of ['syn','synack','ack']){const j=journey({...defaults(),scenario});assert.equal(j.result,'established');assert.equal(j.captures.filter(p=>p.drop).length,1);}});
+test('connection failures',()=>{for(const [scenario,result] of [['closed','refused'],['filtered','timeout'],['half','half-open']])assert.equal(journey({...defaults(),scenario}).result,result);});
