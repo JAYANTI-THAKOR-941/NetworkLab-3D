@@ -32,9 +32,9 @@ export function recovery(c){
    add(r,'Agreement · '+r+' → '+d,'Root port acknowledges synchronized topology. This isolated exchange represents the mechanism, not exact real-world BPDU scheduling.',[['Agreement bit',1]],{kind:'link',to:d,edge:id,label:'AGREEMENT',bpdu:agreement});
   }else{
    add(d,'Classic STP · listening','Illustrative forward-delay phase; no data forwarding or MAC learning.',[['Time',time+' s'],['Forward delay','15 s']],{label:'LISTEN'});
-   add(r,'Classic STP · learning','MAC learning starts, data forwarding remains disabled.',[['Time','15 s (example)']],{label:'LEARN',time:15});
+   add(r,'Classic STP · learning','MAC learning starts, data forwarding remains disabled.',[['Time',(time+15)+' s (example)']],{label:'LEARN',time:time+15});
   }
-  time=c.rapid?Math.max(time,1):30;
+  time+=c.rapid?1:30;
   active.push(id);add(r,'Forwarding activated · '+id,'New data path is enabled after safe role transition.',[['Path',id],['Illustrative elapsed',time+' s']],{label:'FORWARD'});
  }
  add(after.roots.S1,'Converged loop-free topology','All four switches use the final spanning tree. Actual recovery depends on failure detection, topology and hardware.',[['Forwarding',active.join(', ')],['Modeled recovery',time+' s']],{label:'DONE'});
