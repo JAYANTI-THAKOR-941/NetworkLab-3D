@@ -83,3 +83,6 @@
 
 /* Practical 26 */
 .rstp-backup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#f0f5e9;padding:12px;border-radius:8px}.rstp-backup svg{width:100%}.rstp-backup label{display:block;margin:8px 0}@media(max-width:650px){.rstp-backup{grid-template-columns:1fr}}
+
+/* Practical 28 */
+.discovery-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.discovery-links label{font-size:12px}

@@ -165,3 +165,7 @@ Available at `/#/lab/rstp`. Four-switch staged failover, alternate-root promotio
 ## Practical 27 — EtherChannel & LACP
 
 Available at `/#/lab/etherchannel`. Three physical members with separate 3D paths, active/passive/static modes, simplified member selection and min-links, generated LACPDU bytes and CRC32, deterministic per-flow hash, capacity and failure comparison. Illustrative protocol snapshots, no real traffic or live CLI.
+
+## Practical 28 — CDP & LLDP
+
+Available at `/#/lab/discovery`. Mixed-vendor discovery, independent protocol controls, link-local advertisements with generated TLVs and checksums, persistent neighbor tables and simulated periodic refresh/holdtime aging. Fixed topology and simplified timers; no real CLI or network traffic.
