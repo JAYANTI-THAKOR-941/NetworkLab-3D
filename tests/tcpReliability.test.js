@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey} from '../src/engine/tcpReliability.js';
+test('fast retransmit and timeout',()=>{let j=journey(defaults());assert.equal(j.success,true);assert.equal(j.fast,1);assert.equal(j.timeouts,0);j=journey({...defaults(),window:1});assert.equal(j.success,true);assert.equal(j.fast,0);assert.equal(j.timeouts,1);});
+test('exact bytes after faults',()=>{for(const scenario of ['normal','loss','ack','reorder','duplicate']){const j=journey({...defaults(),scenario,clientISN:4294967295,bytes:350});assert.equal(j.success,true);assert.deepEqual(j.assembled,j.original);assert.ok(j.captures.every(x=>x.packet.valid));}});
+test('persistent loss fails',()=>{assert.equal(journey({...defaults(),scenario:'persistent'}).success,false);});

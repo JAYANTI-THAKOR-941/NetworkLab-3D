@@ -209,3 +209,7 @@ Available at `/#/lab/fhrp`. Two gateways and four clients, HSRP v1/VRRP v2 stabl
 ## Practical 38 — TCP Three-Way Handshake
 
 Available at `/#/lab/tcp-handshake`. Configurable ports and 32-bit initial sequences, SYN/SYN-ACK/ACK states, generated TCP/IP/Ethernet bytes, retransmission and failure scenarios, packet capture and header inspector. Fixed LAN and simplified timers, no live sockets or application data.
+
+## Practical 39 — TCP Reliability and Retransmission
+
+Available at `/#/lab/tcp-reliability`. Byte segmentation, fixed sliding window, cumulative ACK, out-of-order buffering, exact reassembly, duplicate suppression, three-duplicate-ACK fast retransmit and illustrative RTO, generated TCP/IPv4/Ethernet frames. No full congestion control or live sockets.

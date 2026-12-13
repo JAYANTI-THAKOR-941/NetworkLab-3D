@@ -95,3 +95,6 @@
 
 /* Practical 35 */
 .rip-unreachable{background:#fbece9!important;color:#a44438}
+
+/* Practical 39 */
+.reliability-segments{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.reliability-segment{display:flex;flex-direction:column;gap:3px;min-width:100px;padding:10px;border:1px solid #bac8b4;border-radius:8px;background:#f5f7f3;color:#294932}.reliability-segment.rel-ready{border:2px solid #95c11f}.reliability-segment.rel-acked{background:#d9ebc8}.reliability-segment.rel-outstanding{background:#fff1cd;border-color:#d7a34f}.reliability-segment.rel-buffered{background:#dceaf8;border-color:#6493bf}
