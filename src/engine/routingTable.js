@@ -49,14 +49,14 @@ export function addRoute(c,r,network,prefix,via,ad){
  const net=cidrInfo(network,prefix).network;if(network!==net)throw Error('Network address must be '+net+'/'+prefix);
  if(!interfaces[r].some(i=>routers.includes(i.peer)&&interfaces[i.peer].find(p=>p.peer===r).ip===via))throw Error('Choose a directly connected router next hop from the list.');
  const list=c.static[r];if(list.some(s=>s.network===net&&s.prefix===prefix&&s.via===via))throw Error('This route already exists.');
- const id='manual-'+Math.max(0,...list.map(x=>Number(x.id.split('-')[1])||0))+1;
+ const id='manual-'+(Math.max(0,...list.map(x=>Number(x.id.split('-')[1])||0))+1);
  return {...c,static:{...c.static,[r]:[...list,route(id,net,prefix,via,ad)]}};
 }
 export function journey(c,destination='172.16.10.20',ttl=8){
  if(ipToNumber(destination)===null||!Number.isInteger(ttl)||ttl<1||ttl>64)throw Error('Valid IPv4 destination and TTL 1–64 required.');
  const source=hosts[0].ip,target=hosts.find(h=>h.ip===destination),events=[],path=['A'];let result='pending',remaining=ttl;
  const add=(kind,at,title,detail,fields=[],extra={})=>events.push({kind,at,title,detail,fields,path:[...path],remaining,...extra});
- const finish=(at,reason,detail)=>{result=reason;add(reason==='delivered'?'delivered':'error',at,reason==='delivered'?'Packet delivered':reason==='ttl'?'TTL expired':reason==='local'?'Router local delivery':'Packet not delivered',detail,[],{label:reason.toUpperCase()});return {events,path,result,ttl:remaining};};
+ const finish=(at,reason,detail)=>{result=reason;add(reason==='delivered'||reason==='local'?'delivered':'error',at,reason==='delivered'?'Packet delivered':reason==='ttl'?'TTL expired':reason==='local'?'Router local delivery':'Packet not delivered',detail,[],{label:reason.toUpperCase()});return {events,path,result,ttl:remaining};};
  if(destination===source)return finish('A','delivered','Destination is the source PC itself.');
  if(cidrInfo(source,24).network===cidrInfo(destination,24).network&&destination!=='192.168.1.1')return finish('A','unreachable','Destination is on the local LAN but no other host owns this IP in the model.');
  if(c.down.includes('A-R1'))return finish('A','unreachable','Default gateway access link is disconnected.');
@@ -70,7 +70,7 @@ export function journey(c,destination='172.16.10.20',ttl=8){
   if(remaining<=1)return finish(r,'ttl','Router cannot forward a packet with TTL 1. In a real network ICMP Time Exceeded may be returned.');
   remaining--;
   const next=x.peer,l=edge(r,next);if(!l||c.down.includes(l.id))return finish(r,'unreachable','Outgoing link unavailable.');
-  if(x.kind==='C'&&(!target||target.id!==next))return finish(r,'unreachable','Connected subnet matched but no modeled host owns destination IP; ARP would fail.');
+  if(x.kind==='C'&&(!target||target.id!==next)&&!(routers.includes(next)&&interfaces[next].some(i=>i.peer===r&&i.ip===destination)))return finish(r,'unreachable','Connected subnet matched but no modeled host owns destination IP; ARP would fail.');
   add('link',r,'Forward via '+x.out,'Router decrements TTL and updates IPv4 header checksum. Source and destination IPv4 addresses remain unchanged.',[['Matched prefix',x.network+'/'+x.prefix],['Next hop',x.via==='direct'?destination:x.via],['Interface',x.out],['TTL',remaining]],{to:next,edge:l.id,label:'/'+x.prefix,packet:packet(source,destination,remaining,1,16)});
   if(!routers.includes(next)){path.push(next);return finish(next,'delivered','Destination receives the one-way IPv4 / ICMP Echo Request. Reply routing is not modeled here.');}
   r=next;
