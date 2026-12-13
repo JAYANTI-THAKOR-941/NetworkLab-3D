@@ -177,3 +177,7 @@ Available at `/#/lab/port-security`. Two secure access ports, interchangeable PC
 ## Practical 30 — Routing Table & Longest Prefix Match
 
 Available at `/#/lab/routing-table`. Editable static routes, automatic connected/local routes, same-prefix AD selection, longest-prefix lookup, default routes, direct next-hop resolution, 3D one-way forwarding and TTL/route-failure scenarios. Generated IPv4 and ICMP headers, no live traffic or dynamic routing protocol.
+
+## Practical 31 — Static and Default Routes
+
+Available at `/#/lab/static-routes`. Editable IOS-inspired transactional route CLI, three routers and four endpoint LANs, bidirectional ICMP echo simulation, missing return route and gateway faults, interface failure and TTL loops. Fixed direct next hops and pre-resolved ARP; no live traffic or device CLI.
