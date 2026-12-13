@@ -173,3 +173,7 @@ Available at `/#/lab/discovery`. Mixed-vendor discovery, independent protocol co
 ## Practical 29 — Switch Port Security
 
 Available at `/#/lab/port-security`. Two secure access ports, interchangeable PCs, dynamic/sticky/static source MAC authorization, max-address limits, cross-port violations, protect/restrict/shutdown, counters and simulated manual recovery. Generated teaching frames and CRC32; no real traffic or live IOS CLI.
+
+## Practical 30 — Routing Table & Longest Prefix Match
+
+Available at `/#/lab/routing-table`. Editable static routes, automatic connected/local routes, same-prefix AD selection, longest-prefix lookup, default routes, direct next-hop resolution, 3D one-way forwarding and TTL/route-failure scenarios. Generated IPv4 and ICMP headers, no live traffic or dynamic routing protocol.

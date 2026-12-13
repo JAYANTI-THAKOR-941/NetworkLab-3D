@@ -86,3 +86,6 @@
 
 /* Practical 28 */
 .discovery-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.discovery-links label{font-size:12px}
+
+/* Practical 30 */
+.route-winner td{background:#e5efd4!important;color:#294932;font-weight:600}.route-rule{padding:12px;background:#e9f1df;border-left:4px solid #95c11f;border-radius:4px;font-size:13px}
