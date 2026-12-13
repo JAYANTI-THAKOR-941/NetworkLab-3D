@@ -137,3 +137,7 @@ Available at `/#/lab/fragmentation`. Configurable IPv4 total size and bottleneck
 ## Practical 20 — MAC Address Learning
 
 Available at `/#/lab/mac-learning`. Persistent per-switch dynamic CAM tables, two switches and six PCs, source learning, refresh, known/unknown unicast, broadcast, same-port filtering, simulated 300 s aging and PC-A3 movement with old access-port flush. Generated experimental Ethernet frames and CRC32 FCS. Fixed loop-free one-VLAN topology; no live traffic or device CLI.
+
+## Practical 21 — Ethernet Frame Forwarding
+
+Available at `/#/lab/ethernet-forwarding`. Independently configured switch modes, six-PC loop-free topology, Ethernet frame/FCS generation, corrupted and runt frame cases, known/unknown/broadcast lookup and ideal equal-rate timing comparisons. Cut-through waits for 14-byte header in the model. Actual devices can mark/truncate corrupted traffic; no real packets or benchmarks.
