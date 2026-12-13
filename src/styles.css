@@ -65,3 +65,6 @@
 
 /* Practical 19 */
 .frag-original{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0}.frag-original span,.frag-original strong{padding:12px;border-radius:6px;background:#376e47;color:#fff;font-size:12px}.frag-original strong{flex:1;background:#dbe9d0;color:#294932}.frag-strip{display:flex;gap:3px;overflow-x:auto;margin:12px 0}.frag-strip>div{min-width:60px;background:#e6eae3;border:1px solid #aebdad;border-radius:6px;padding:10px;text-align:center;color:#415d48}.frag-strip>div.frag-arrived{background:#b9dc83;border-color:#95c11f;color:#24422d}.frag-strip small,.frag-strip b{display:block}.frag-strip small{font-size:11px}
+
+/* Practical 20: MAC tables and switch ports */
+.mac-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mac-tables>div{min-width:0;padding:12px;border:1px solid var(--border);border-radius:9px;background:#f6f8f3}.mac-ports{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.mac-ports span{display:grid;grid-template-columns:8px auto;gap:4px 6px;padding:7px;background:#294932;color:#d9ecd1;border-radius:5px;font-size:10px}.mac-ports i{width:7px;height:7px;background:#71956e;border-radius:50%;align-self:center}.mac-ports span.active i{background:#d4f45c;box-shadow:0 0 5px #d4f45c}.mac-ports small{grid-column:2;font-size:9px;color:#b4d0a9}@media(max-width:760px){.mac-tables{grid-template-columns:1fr}}

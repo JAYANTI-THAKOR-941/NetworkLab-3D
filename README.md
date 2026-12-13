@@ -133,3 +133,7 @@ Available at `/#/lab/traceroute`. Virtual Windows-style ICMP tracert with three 
 ## Practical 19 — MTU & Fragmentation
 
 Available at `/#/lab/fragmentation`. Configurable IPv4 total size and bottleneck IP MTU, DF/MF and eight-byte offsets, actual fragment header checksums and payload reassembly, ICMP Type 3 Code 4 with next-hop MTU, loss and reordered delivery. Fixed 3D route and simulated link/timer behavior; no live traffic.
+
+## Practical 20 — MAC Address Learning
+
+Available at `/#/lab/mac-learning`. Persistent per-switch dynamic CAM tables, two switches and six PCs, source learning, refresh, known/unknown unicast, broadcast, same-port filtering, simulated 300 s aging and PC-A3 movement with old access-port flush. Generated experimental Ethernet frames and CRC32 FCS. Fixed loop-free one-VLAN topology; no live traffic or device CLI.
