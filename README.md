@@ -97,3 +97,7 @@ Available at `/#/lab/duplex`. Configure two legacy 10/100 Ethernet ports, compar
 ## Practical 10 — IPv4 Addressing and Default Gateway
 
 Available at `/#/lab/ipv4`. Six editable hosts, two LANs and fixed connected router interfaces. Simulates both ICMP echo request and reply, per-host subnet decisions, next-hop ARP broadcasts/replies, routing, TTL and MAC changes. Includes subnet inspector, gateway/mask/duplicate IP faults and virtual ping console. Conceptual packets and lab-specific validation, no live network traffic.
+
+## Practical 11 — Binary & Decimal Conversion
+
+Available at `/#/lab/binary`. Interactive 3D 32-bit switch board with accessible 2D controls, IPv4 input, selected octet conversion using place weights or repeated division, prefix-mask AND preview and 12 scored practice questions. The bit board is a conceptual representation; calculations are exact.
