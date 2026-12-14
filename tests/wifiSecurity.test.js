@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey} from '../src/engine/wifiSecurity.js';
+test('WPA3 and failures',()=>{assert.equal(journey(defaults()).delivered,true);assert.equal(journey({...defaults(),password:false}).authorized,false);assert.equal(journey({...defaults(),pmf:false}).authorized,false);assert.equal(journey({...defaults(),scenario:'loss'}).retries,1);assert.equal(journey({...defaults(),scenario:'tamper'}).delivered,false);});
+test('WPA2 and open',()=>{assert.equal(journey({...defaults(),mode:'wpa2',password:false}).authorized,false);const j=journey({...defaults(),mode:'open',password:false});assert.equal(j.delivered,true);assert.equal(j.keys,false);});

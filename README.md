@@ -269,3 +269,7 @@ Available at `/#/lab/wireless`. Three wireless clients, open-system discovery an
 ## Practical 53 — Wi-Fi Channels and Interference
 
 Available at `/#/lab/wifi-channels`. Three APs, 2.4/5 GHz channel selection, schematic 20 MHz spectrum, contention/overlap load, illustrative service units and channel recommendations. No actual RF measurement.
+
+## Practical 54 — WPA2/WPA3 Authentication
+
+Available at `/#/lab/wifi-security`. Conceptual open/WPA2-Personal/WPA3-Personal state machine, SAE and four-way handshake, PMF capability, failure and retransmission, protected data forwarding. No real cryptography or radio traffic.
