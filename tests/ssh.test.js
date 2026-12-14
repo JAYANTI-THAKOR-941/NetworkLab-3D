@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey,allowed,terminal,scenarios} from '../src/engine/ssh.js';
+test('connection scenarios',()=>{for(const protocol of ['ssh','telnet'])for(const auth of ['password','publickey'])for(const scenario of Object.keys(scenarios))for(const approve of [true,false]){const c={...defaults(),protocol,auth,scenario,approve},j=journey(c);assert.equal(j.authenticated,allowed(c));assert.ok(j.captures.every(x=>x.packet.valid));}});
+test('local terminal',()=>{assert.match(terminal('show ip route'),/directly connected/);assert.match(terminal('unknown'),/Unsupported/);assert.equal(terminal('exit'),'Session closed');});

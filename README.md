@@ -253,3 +253,7 @@ Available at `/#/lab/snmp`. Manager and three agents, modeled MIB, GET/GETNEXT/S
 ## Practical 49 — Syslog Messages
 
 Available at `/#/lab/syslog`. Three devices, centralized log collector, RFC 5424 subset over UDP 514, facility/severity/PRI, device and arrival timestamps, source threshold, collector filters, local retention and packet loss. Generated UDP/IPv4/Ethernet bytes. Synthetic events and memory-only storage.
+
+## Practical 50 — SSH Remote Administration
+
+Available at `/#/lab/ssh`. Conceptual SSHv2 host key validation, authentication and channel setup; generated TCP setup and identification banners, simplified Telnet comparison and read-only router terminal. No actual SSH cryptography or remote access.
