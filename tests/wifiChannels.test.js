@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,overlap,analyze,recommend} from '../src/engine/wifiChannels.js';
+test('channel overlap and recommendations',()=>{assert.equal(overlap('2.4',1,6),0);assert.equal(overlap('2.4',1,3),0.5);assert.equal(overlap('5',36,40),0);const s=defaults();assert.ok(analyze(s)[0].capacity<100);assert.equal(recommend(s,'A')[0].score,0);s.aps.B.channel=6;s.aps.C.channel=11;assert.ok(analyze(s).every(x=>x.capacity===100));});

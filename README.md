@@ -265,3 +265,7 @@ Available at `/#/lab/ftp`. Active/passive FTP control and data channels, upload/
 ## Practical 52 — Wireless Access Point and Clients
 
 Available at `/#/lab/wireless`. Three wireless clients, open-system discovery and association, illustrative RSSI and capacity, 802.11 management/data frame generation, Ethernet bridging and packet capture. No real radio or WPA implementation.
+
+## Practical 53 — Wi-Fi Channels and Interference
+
+Available at `/#/lab/wifi-channels`. Three APs, 2.4/5 GHz channel selection, schematic 20 MHz spectrum, contention/overlap load, illustrative service units and channel recommendations. No actual RF measurement.
