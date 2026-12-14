@@ -249,3 +249,7 @@ Available at `/#/lab/ntp`. Four timestamps, offset and delay calculation, asymme
 ## Practical 48 — SNMP Monitoring
 
 Available at `/#/lab/snmp`. Manager and three agents, modeled MIB, GET/GETNEXT/SET/RESPONSE, WALK and linkUp/linkDown SNMPv2-Trap, access/timeout scenarios, generated ASN.1 BER/UDP/IPv4/Ethernet bytes. Synthetic read/write permissions and separate management LAN. No live SNMP or device changes; SNMPv3 recommended for production.
+
+## Practical 49 — Syslog Messages
+
+Available at `/#/lab/syslog`. Three devices, centralized log collector, RFC 5424 subset over UDP 514, facility/severity/PRI, device and arrival timestamps, source threshold, collector filters, local retention and packet loss. Generated UDP/IPv4/Ethernet bytes. Synthetic events and memory-only storage.
