@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {healthy,presets,assess,verify,journey} from '../src/engine/campusChallenge.js';
+test('complete healthy campus',()=>{assert.equal(assess(healthy()).fixed,10);assert.equal(verify(healthy()).passed,8);assert.equal(verify(healthy()).complete,true);});
+test('faults and security',()=>{assert.equal(assess(presets.all).fixed,0);assert.equal(verify(presets.mixed).complete,false);assert.equal(journey({...healthy(),area:1},'student').delivered,false);assert.equal(journey({...healthy(),acl:'allow'},'guest').passed,false);assert.equal(journey({...healthy(),firewall:'allow-all'},'inbound').passed,false);});

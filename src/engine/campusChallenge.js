@@ -1,0 +1,36 @@
+export const tasks=[
+{id:'staff',label:'Staff access VLAN 10',good:10,options:[10,20,30],hint:'Staff access port belongs to VLAN 10.'},
+{id:'student',label:'Student access VLAN 20',good:20,options:[10,20,30],hint:'Student access port belongs to VLAN 20.'},
+{id:'trunk',label:'Trunk carries all campus VLANs',good:'10,20,30',options:['10,30','20,30','10,20,30'],hint:'Carry staff, student and wireless VLANs.'},
+{id:'gateway',label:'Student default gateway',good:'192.168.20.1',options:['None','192.168.10.1','192.168.20.1'],hint:'Gateway must be on the student subnet.'},
+{id:'area',label:'Branch OSPF area',good:0,options:[0,1,2],hint:'Both ends of routed transit link use area 0.'},
+{id:'dhcp',label:'DHCP service',good:true,options:[true,false],hint:'Enable authorized DHCP service.'},
+{id:'dns',label:'DNS option',good:'192.168.40.53',options:['192.168.40.53','192.168.40.99'],hint:'Use the campus resolver address.'},
+{id:'wifi',label:'Wireless authentication',good:'WPA3',options:['Open','WPA2','WPA3'],hint:'Campus policy requires WPA3 for this lab.'},
+{id:'acl',label:'Guest access policy',good:'deny',options:['allow','deny'],hint:'Guests must not reach the staff-only application.'},
+{id:'firewall',label:'Internet edge policy',good:'stateful',options:['allow-all','deny-all','stateful'],hint:'Allow outbound sessions and matching replies, deny unsolicited inbound.'}
+];
+export const healthy=()=>Object.fromEntries(tasks.map(t=>[t.id,t.good]));
+export const presets={mixed:{staff:10,student:10,trunk:'10,30',gateway:'None',area:1,dhcp:true,dns:'192.168.40.99',wifi:'Open',acl:'allow',firewall:'allow-all'},all:{staff:20,student:10,trunk:'10,30',gateway:'None',area:1,dhcp:false,dns:'192.168.40.99',wifi:'Open',acl:'allow',firewall:'deny-all'},healthy:healthy()};
+export const tests=[{id:'staff',label:'Staff → internal server',expected:true},{id:'student',label:'Student → branch server',expected:true},{id:'dhcp',label:'Wireless client obtains IP',expected:true},{id:'dns',label:'Wireless client resolves campus name',expected:true},{id:'guest',label:'Guest → staff-only service',expected:false},{id:'internet',label:'Staff outbound + return',expected:true},{id:'inbound',label:'Unsolicited WAN → campus',expected:false},{id:'wifi',label:'Secure wireless association',expected:true}];
+const nodes=[{id:'A',kind:'pc',label:'Staff PC · VLAN 10',position:[-8,0,-3]},{id:'B',kind:'pc',label:'Student PC · VLAN 20',position:[-8,0,1]},{id:'W',kind:'laptop',label:'Guest laptop · VLAN 30',position:[-8,0,5]},{id:'P',kind:'ap',label:'Campus AP',position:[-5,0,5],coverage:2.2},{id:'S',kind:'switch',label:'Access switch',position:[-4.5,0,0]},{id:'C',kind:'switch',label:'Core switch / L3 gateway',position:[-0.5,0,0]},{id:'R',kind:'router',label:'Branch router',position:[4,0,-3]},{id:'T',kind:'server',label:'Branch server',position:[8,0,-3]},{id:'H',kind:'server',label:'DHCP / DNS / staff app',position:[0,0,4]},{id:'F',kind:'router',label:'Edge firewall',position:[4,0,1]},{id:'I',kind:'server',label:'WAN test host',position:[8,0,2]}];
+const links=[['A','S'],['B','S'],['W','P'],['P','S'],['S','C'],['C','R'],['R','T'],['C','H'],['C','F'],['F','I']].map(([a,b])=>({id:a+'-'+b,a,b,wireless:a==='W'}));
+export function topology(c){return {type:'WAN',mode:'campus',nodes,links:links.map(l=>({...l,blocked:l.id==='C-R'&&c.area!==0||l.id==='S-C'&&c.trunk!=='10,20,30'})),sites:[]};}
+export function assess(c){return {fixed:tasks.filter(t=>c[t.id]===t.good).length,total:tasks.length,checks:tasks.map(t=>({...t,ok:c[t.id]===t.good}))};}
+export function journey(c,id){
+ if(!tests.some(t=>t.id===id))throw Error('Unknown campus test');
+ const events=[];let delivered=false;
+ const add=(at,title,detail,fields=[],extra={})=>events.push({kind:'decision',at,title,detail,fields,...extra});
+ const hop=(a,b,label)=>{const l=links.find(x=>x.a===a&&x.b===b||x.b===a&&x.a===b);if(!l)throw Error('Invalid hop');add(a,label+' · '+a+' → '+b,'Forward modeled traffic on campus link.',[],{kind:'link',to:b,edge:l.id,label});};
+ const end=(reason,at)=>{add(at,reason,'Test completed in isolated campus network.',[],{kind:delivered?'delivered':'error',label:delivered?'PASS TRAFFIC':'BLOCK'});return {events,delivered,expected:tests.find(t=>t.id===id).expected,passed:delivered===tests.find(t=>t.id===id).expected,reason};};
+ const allowV=v=>c.trunk.split(',').includes(String(v));
+ function staff(){hop('A','S','DATA');if(c.staff!==10)return 'Staff access VLAN incorrect';if(!allowV(10))return 'VLAN 10 missing on trunk';hop('S','C','VID 10');return null;}
+ function wireless(){hop('W','P','ASSOC');if(c.wifi!=='WPA3')return 'Wireless security does not meet campus policy';hop('P','S','VID 30');if(!allowV(30))return 'VLAN 30 missing on trunk';hop('S','C','VID 30');return null;}
+ add('C','Campus verification · '+tests.find(t=>t.id===id).label,'Check dependencies in forwarding order.',[],{label:'TEST'});
+ if(id==='inbound'){hop('I','F','NEW INBOUND');if(c.firewall!=='allow-all')return end('Unsolicited inbound blocked by firewall','F');hop('F','C','DATA');hop('C','H','DATA');delivered=true;return end('Unauthorized inbound reached campus','H');}
+ if(id==='student'){hop('B','S','DATA');if(c.student!==20)return end('Student access VLAN incorrect','S');if(!allowV(20))return end('VLAN 20 missing on trunk','S');hop('S','C','VID 20');if(c.gateway!=='192.168.20.1')return end('Student default gateway incorrect or missing','C');if(c.area!==0)return end('OSPF area mismatch: branch route missing','C');hop('C','R','ROUTED');hop('R','T','ECHO');hop('T','R','REPLY');hop('R','C','REPLY');hop('C','S','VID 20');hop('S','B','REPLY');delivered=true;return end('Branch ping successful','B');}
+ if(['dhcp','dns','guest','wifi'].includes(id)){const err=wireless();if(err)return end(err,'S');if(id==='wifi'){delivered=true;return end('Secure wireless association successful','P');}if(!c.dhcp)return end('DHCP server unavailable; no usable lease','C');hop('C','H','DHCP');hop('H','C','ACK');if(id==='dhcp'){hop('C','S','VID 30');hop('S','P','ACK');hop('P','W','ACK');delivered=true;return end('DHCP lease acquired','W');}if(id==='guest'){if(c.acl==='deny')return end('Guest access denied by campus ACL','C');hop('C','H','DATA');delivered=true;return end('Guest reached restricted service','H');}if(c.dns!=='192.168.40.53')return end('Incorrect DNS resolver: query timed out','C');hop('C','H','DNS QUERY');hop('H','C','DNS ANSWER');hop('C','S','VID 30');hop('S','P','DNS');hop('P','W','DNS');delivered=true;return end('Campus name resolved','W');}
+ const err=staff();if(err)return end(err,'S');if(id==='staff'){hop('C','H','ECHO');hop('H','C','REPLY');hop('C','S','VID 10');hop('S','A','REPLY');delivered=true;return end('Staff server reachable','A');}
+ hop('C','F','OUTBOUND');if(c.firewall==='deny-all')return end('Outbound session denied','F');hop('F','I','NEW SESSION');hop('I','F','RETURN');hop('F','C','RETURN');hop('C','S','VID 10');hop('S','A','RETURN');delivered=true;return end('Outbound and return traffic delivered','A');
+}
+export function verify(c){const results=tests.map(t=>({...t,...journey(c,t.id)}));return {results,passed:results.filter(r=>r.passed).length,total:results.length,complete:assess(c).fixed===tasks.length&&results.every(r=>r.passed)};}

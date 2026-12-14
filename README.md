@@ -341,3 +341,7 @@ Available at `/#/lab/dns-dhcp-troubleshooting`. Synthetic DHCP acquisition and r
 ## Practical 71 — Packet Capture and Analysis
 
 Available at `/#/lab/packet-capture`. Generated ARP, IPv4, ICMP, UDP/DNS and TCP/HTTP frames, protocol display filters, decoded header fields, HEX/ASCII highlighting, checksum and FCS validation, 3D forwarding and a synthetic corrupted-frame scenario. No live capture.
+
+## Practical 72 — Complete Campus Network Challenge
+
+Available at `/#/lab/campus-challenge`. Final capstone with ten editable configuration objectives, eight verification tests, campus topology, guided packet paths and score. All 72 catalogue practicals now have implemented routes. Simulated educational network only.
