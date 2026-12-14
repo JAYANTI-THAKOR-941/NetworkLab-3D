@@ -337,3 +337,7 @@ Available at `/#/lab/ospf-troubleshooting`. Three-router single-area model, edit
 ## Practical 70 — DNS and DHCP Troubleshooting
 
 Available at `/#/lab/dns-dhcp-troubleshooting`. Synthetic DHCP acquisition and renewal, APIPA, pool exhaustion, DNS configuration, positive cache, NXDOMAIN, timeout, direct IP and name-based connectivity diagnostics. No live network.
+
+## Practical 71 — Packet Capture and Analysis
+
+Available at `/#/lab/packet-capture`. Generated ARP, IPv4, ICMP, UDP/DNS and TCP/HTTP frames, protocol display filters, decoded header fields, HEX/ASCII highlighting, checksum and FCS validation, 3D forwarding and a synthetic corrupted-frame scenario. No live capture.
