@@ -305,3 +305,7 @@ Available at `/#/lab/radius`. Conceptual 802.1X/EAP, RADIUS access messages, rol
 ## Practical 62 — REST APIs and JSON
 
 Available at `/#/lab/rest-api`. Local REST-style mock inventory with GET, POST, PUT, PATCH, DELETE, JSON validation, role checks, status codes, request history and 3D request/response animation. No live API or device access.
+
+## Practical 63 — Network Configuration Automation
+
+Available at `/#/lab/automation`. Offline template rendering, four-device inventory, dry-run, access pre-checks, modeled deployment, backup, rollback, verification and partial batch behavior. No real device access or Python execution.
