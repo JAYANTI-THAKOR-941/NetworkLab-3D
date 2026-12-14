@@ -281,3 +281,7 @@ Available at `/#/lab/wlc`. Three lightweight APs, CAPWAP discovery/join and cent
 ## Practical 56 — Standard and Extended ACLs
 
 Available at `/#/lab/acl`. Editable ordered IPv4 rules, wildcard masks, protocol and destination port filters, inbound/outbound attachment, implicit deny, simulated forwarding and IOS-style reference. No live router or packet encoding.
+
+## Practical 57 — Stateful Firewall
+
+Available at `/#/lab/firewall`. LAN/WAN/DMZ policies, simplified TCP and UDP connection tracking, timeout, stateful/stateless comparison and 3D packet decisions. Educational model; no actual firewall changes.
