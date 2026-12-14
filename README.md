@@ -325,3 +325,7 @@ Available at `/#/lab/ip-troubleshooting`. Editable IPv4 addresses/prefixes, dupl
 ## Practical 67 — Missing Default Gateway Troubleshooting
 
 Available at `/#/lab/gateway-troubleshooting`. Two LANs, local versus routed ping, editable gateways, router interface faults, directional ARP and ICMP forwarding, return-path diagnostics. No live network.
+
+## Practical 68 — VLAN and Trunk Mismatch Troubleshooting
+
+Available at `/#/lab/vlan-troubleshooting`. Editable access VLANs, trunk modes, allowed lists, native VLANs, link failures, directional frame classification and simulated connectivity tests. No live switch access.
