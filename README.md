@@ -333,3 +333,7 @@ Available at `/#/lab/vlan-troubleshooting`. Editable access VLANs, trunk modes, 
 ## Practical 69 — Routing and OSPF Troubleshooting
 
 Available at `/#/lab/ospf-troubleshooting`. Three-router single-area model, editable OSPF interface settings, adjacency diagnostics, shortest paths, LAN routing tables, missing advertisements and bidirectional ping. No live OSPF or CLI execution.
+
+## Practical 70 — DNS and DHCP Troubleshooting
+
+Available at `/#/lab/dns-dhcp-troubleshooting`. Synthetic DHCP acquisition and renewal, APIPA, pool exhaustion, DNS configuration, positive cache, NXDOMAIN, timeout, direct IP and name-based connectivity diagnostics. No live network.

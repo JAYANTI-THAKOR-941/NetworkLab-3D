@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,operate} from '../src/engine/dnsDhcpTroubleshoot.js';
+test('DHCP pool and APIPA',()=>{let s=defaults();for(const client of ['P1','P2','P3'])s=operate(s,{type:'renew',client}).state;assert.equal(s.clients.P3.kind,'APIPA');assert.equal(s.clients.P1.kind,'DHCP');});
+test('DNS versus IP',()=>{let s={...defaults(),wrongDNS:true};s=operate(s,{type:'renew'}).state;assert.equal(operate(s,{type:'ping'}).result,'Direct IP ping successful');assert.match(operate(s,{type:'lookup'}).result,/wrong resolver/);s.clientDNS='correct';assert.equal(operate(s,{type:'lookup'}).result,'Name resolved successfully');});
