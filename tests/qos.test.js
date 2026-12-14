@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,classes,journey} from '../src/engine/qos.js';
+test('packet conservation',()=>{for(const mode of ['fifo','priority','weighted']){const c={...defaults(),mode},j=journey(c);for(const k of classes){assert.equal(j.stats[k].offered,c[k]*c.ticks);assert.equal(j.stats[k].offered,j.stats[k].sent+j.stats[k].dropped);}assert.equal(j.history.at(-1).queued,0);}});
+test('marking disabled makes schedulers FIFO',()=>{const c={...defaults(),marking:false};assert.deepEqual(journey({...c,mode:'fifo'}).stats,journey({...c,mode:'priority'}).stats);});

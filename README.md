@@ -313,3 +313,7 @@ Available at `/#/lab/automation`. Offline template rendering, four-device invent
 ## Practical 64 — Controller-Based Networking (SDN)
 
 Available at `/#/lab/sdn`. Conceptual northbound/southbound control, reactive flow installation, flow hits, alternate paths, link and controller outages, idle expiry and policy updates. No real OpenFlow or network traffic.
+
+## Practical 65 — QoS and Traffic Queuing
+
+Available at `/#/lab/qos`. Deterministic equal-size packet simulation, DSCP classes, shared tail-drop buffer, FIFO/strict priority/weighted round robin, queue occupancy, delay and loss comparison. No real traffic or measured network performance.
