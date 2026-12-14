@@ -309,3 +309,7 @@ Available at `/#/lab/rest-api`. Local REST-style mock inventory with GET, POST, 
 ## Practical 63 — Network Configuration Automation
 
 Available at `/#/lab/automation`. Offline template rendering, four-device inventory, dry-run, access pre-checks, modeled deployment, backup, rollback, verification and partial batch behavior. No real device access or Python execution.
+
+## Practical 64 — Controller-Based Networking (SDN)
+
+Available at `/#/lab/sdn`. Conceptual northbound/southbound control, reactive flow installation, flow hits, alternate paths, link and controller outages, idle expiry and policy updates. No real OpenFlow or network traffic.
