@@ -301,3 +301,7 @@ Available at `/#/lab/ipsec`. Conceptual site-to-site IKEv2, ESP tunnel mode, tra
 ## Practical 61 — AAA and RADIUS
 
 Available at `/#/lab/radius`. Conceptual 802.1X/EAP, RADIUS access messages, role/VLAN authorization, two clients, accounting Start/Interim/Stop and server/secret failures. No real credentials or protocol traffic.
+
+## Practical 62 — REST APIs and JSON
+
+Available at `/#/lab/rest-api`. Local REST-style mock inventory with GET, POST, PUT, PATCH, DELETE, JSON validation, role checks, status codes, request history and 3D request/response animation. No live API or device access.
