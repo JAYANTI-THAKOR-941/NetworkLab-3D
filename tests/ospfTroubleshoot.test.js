@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {presets,journey,table} from '../src/engine/ospfTroubleshoot.js';
+test('fault presets and correction',()=>{for(const k of ['area','timer','passive','missing','disabled','down'])assert.equal(journey(presets[k]()).success,false);assert.equal(journey(presets.healthy()).success,true);assert.equal(journey(presets.alternate()).success,true);});
+test('missing return advertisement',()=>{const c=presets.healthy();c.advertise.R1=false;const j=journey(c);assert.equal(j.requestDelivered,true);assert.equal(j.success,false);assert.equal(table(c,'R3').some(r=>r.router==='R1'),false);});

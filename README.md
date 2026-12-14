@@ -329,3 +329,7 @@ Available at `/#/lab/gateway-troubleshooting`. Two LANs, local versus routed pin
 ## Practical 68 — VLAN and Trunk Mismatch Troubleshooting
 
 Available at `/#/lab/vlan-troubleshooting`. Editable access VLANs, trunk modes, allowed lists, native VLANs, link failures, directional frame classification and simulated connectivity tests. No live switch access.
+
+## Practical 69 — Routing and OSPF Troubleshooting
+
+Available at `/#/lab/ospf-troubleshooting`. Three-router single-area model, editable OSPF interface settings, adjacency diagnostics, shortest paths, LAN routing tables, missing advertisements and bidirectional ping. No live OSPF or CLI execution.
