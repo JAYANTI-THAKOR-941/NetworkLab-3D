@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey} from '../src/engine/ipsec.js';
+test('healthy tunnel and failures',()=>{assert.equal(journey(defaults()).delivered,true);for(const key of ['auth','proposal','selector','reachable'])assert.equal(journey({...defaults(),[key]:false}).delivered,false);for(const scenario of ['integrity','replay','expired'])assert.equal(journey({...defaults(),scenario}).delivered,false);});

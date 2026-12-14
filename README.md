@@ -293,3 +293,7 @@ Available at `/#/lab/dhcp-snooping`. Defensive DHCP offer filtering, trusted/unt
 ## Practical 59 — Dynamic ARP Inspection
 
 Available at `/#/lab/dai`. Defensive synthetic ARP validation, trusted ports, IP/MAC/VLAN/port binding checks, expiration and refresh, generated ARP frames and inspection timeline. No real network traffic.
+
+## Practical 60 — VPN and IPsec Tunneling
+
+Available at `/#/lab/ipsec`. Conceptual site-to-site IKEv2, ESP tunnel mode, traffic selectors, directional SAs, NAT traversal, authentication and proposal failures, integrity and anti-replay decisions. No real cryptography or connections.
