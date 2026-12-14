@@ -245,3 +245,7 @@ Available at `/#/lab/nat`. Static, dynamic and PAT mappings, multiple clients, a
 ## Practical 47 — NTP Synchronization
 
 Available at `/#/lab/ntp`. Four timestamps, offset and delay calculation, asymmetric path bias, stratum, failure scenarios, generated NTP/UDP/IPv4/Ethernet headers. Single-sample simulation, no real clock changes.
+
+## Practical 48 — SNMP Monitoring
+
+Available at `/#/lab/snmp`. Manager and three agents, modeled MIB, GET/GETNEXT/SET/RESPONSE, WALK and linkUp/linkDown SNMPv2-Trap, access/timeout scenarios, generated ASN.1 BER/UDP/IPv4/Ethernet bytes. Synthetic read/write permissions and separate management LAN. No live SNMP or device changes; SNMPv3 recommended for production.
