@@ -261,3 +261,7 @@ Available at `/#/lab/ssh`. Conceptual SSHv2 host key validation, authentication 
 ## Practical 51 — FTP and TFTP
 
 Available at `/#/lab/ftp`. Active/passive FTP control and data channels, upload/download, TFTP RRQ/WRQ/DATA/ACK, 512-byte blocks, zero-length EOF, simulated loss and errors, generated packet bytes and file integrity. No live sockets or real credentials.
+
+## Practical 52 — Wireless Access Point and Clients
+
+Available at `/#/lab/wireless`. Three wireless clients, open-system discovery and association, illustrative RSSI and capacity, 802.11 management/data frame generation, Ethernet bridging and packet capture. No real radio or WPA implementation.
