@@ -273,3 +273,7 @@ Available at `/#/lab/wifi-channels`. Three APs, 2.4/5 GHz channel selection, sch
 ## Practical 54 — WPA2/WPA3 Authentication
 
 Available at `/#/lab/wifi-security`. Conceptual open/WPA2-Personal/WPA3-Personal state machine, SAE and four-way handshake, PMF capability, failure and retransmission, protected data forwarding. No real cryptography or radio traffic.
+
+## Practical 55 — Wireless LAN Controller
+
+Available at `/#/lab/wlc`. Three lightweight APs, CAPWAP discovery/join and centralized profile updates, two clients, modeled roaming and central switching, outage and trust failure. Conceptual protocol simulation only.
