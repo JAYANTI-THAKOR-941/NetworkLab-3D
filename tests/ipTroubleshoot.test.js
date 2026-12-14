@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {presets,journey,info} from '../src/engine/ipTroubleshoot.js';
+test('wrong IP and correction',()=>{assert.equal(journey(presets.wrong).success,false);assert.equal(journey(presets.healthy).success,true);assert.equal(journey(presets.duplicate).success,false);assert.equal(journey(presets.invalid).success,false);});
+test('asymmetric subnet',()=>{const j=journey(presets.mask,'C','B');assert.equal(j.result,'Return path is off-link');assert.equal(journey(presets.mask,'B','C').result,'Destination is off-link');assert.equal(info({ip:'192.168.66.130',prefix:25}).network,'192.168.66.128');});

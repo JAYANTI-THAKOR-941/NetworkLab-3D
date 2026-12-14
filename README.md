@@ -317,3 +317,7 @@ Available at `/#/lab/sdn`. Conceptual northbound/southbound control, reactive fl
 ## Practical 65 — QoS and Traffic Queuing
 
 Available at `/#/lab/qos`. Deterministic equal-size packet simulation, DSCP classes, shared tail-drop buffer, FIFO/strict priority/weighted round robin, queue occupancy, delay and loss comparison. No real traffic or measured network performance.
+
+## Practical 66 — Wrong IP or Subnet Troubleshooting
+
+Available at `/#/lab/ip-troubleshooting`. Editable IPv4 addresses/prefixes, duplicate and invalid host checks, directional subnet decisions, simulated ARP/ICMP, Windows diagnostic reference and fault correction. No live network.
