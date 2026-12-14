@@ -257,3 +257,7 @@ Available at `/#/lab/syslog`. Three devices, centralized log collector, RFC 5424
 ## Practical 50 — SSH Remote Administration
 
 Available at `/#/lab/ssh`. Conceptual SSHv2 host key validation, authentication and channel setup; generated TCP setup and identification banners, simplified Telnet comparison and read-only router terminal. No actual SSH cryptography or remote access.
+
+## Practical 51 — FTP and TFTP
+
+Available at `/#/lab/ftp`. Active/passive FTP control and data channels, upload/download, TFTP RRQ/WRQ/DATA/ACK, 512-byte blocks, zero-length EOF, simulated loss and errors, generated packet bytes and file integrity. No live sockets or real credentials.

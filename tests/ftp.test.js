@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,journey} from '../src/engine/ftp.js';
+test('file transfers and loss',()=>{for(const protocol of ['ftp','tftp'])for(const mode of ['active','passive'])for(const direction of ['upload','download'])for(const scenario of ['normal','loss','ack']){const j=journey({...defaults(),protocol,mode,direction,scenario});assert.equal(j.exact,true);assert.ok(j.captures.every(x=>x.packet.valid));}});
+test('TFTP exact multiple EOF',()=>{const j=journey({...defaults(),protocol:'tftp',size:1024});assert.equal(j.captures.filter(x=>x.label.startsWith('DATA')).at(-1).packet.udp.length,12);});
