@@ -289,3 +289,7 @@ Available at `/#/lab/firewall`. LAN/WAN/DMZ policies, simplified TCP and UDP con
 ## Practical 58 — DHCP Snooping
 
 Available at `/#/lab/dhcp-snooping`. Defensive DHCP offer filtering, trusted/untrusted ports, VLAN-specific protection, client leases and snooping bindings, expiration, generated DHCP/UDP/IPv4/Ethernet messages. No live network.
+
+## Practical 59 — Dynamic ARP Inspection
+
+Available at `/#/lab/dai`. Defensive synthetic ARP validation, trusted ports, IP/MAC/VLAN/port binding checks, expiration and refresh, generated ARP frames and inspection timeline. No real network traffic.
