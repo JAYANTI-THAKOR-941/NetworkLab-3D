@@ -297,3 +297,7 @@ Available at `/#/lab/dai`. Defensive synthetic ARP validation, trusted ports, IP
 ## Practical 60 — VPN and IPsec Tunneling
 
 Available at `/#/lab/ipsec`. Conceptual site-to-site IKEv2, ESP tunnel mode, traffic selectors, directional SAs, NAT traversal, authentication and proposal failures, integrity and anti-replay decisions. No real cryptography or connections.
+
+## Practical 61 — AAA and RADIUS
+
+Available at `/#/lab/radius`. Conceptual 802.1X/EAP, RADIUS access messages, role/VLAN authorization, two clients, accounting Start/Interim/Stop and server/secret failures. No real credentials or protocol traffic.
