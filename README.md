@@ -241,3 +241,7 @@ Available at `/#/lab/tls`. TLS 1.3 conceptual handshake and certificate failure 
 ## Practical 46 — NAT and PAT
 
 Available at `/#/lab/nat`. Static, dynamic and PAT mappings, multiple clients, address/port exhaustion, timeout and reverse translation, generated IPv4/UDP/Ethernet frames, Cisco reference. Simplified endpoint-independent UDP model, not a firewall or live router.
+
+## Practical 47 — NTP Synchronization
+
+Available at `/#/lab/ntp`. Four timestamps, offset and delay calculation, asymmetric path bias, stratum, failure scenarios, generated NTP/UDP/IPv4/Ethernet headers. Single-sample simulation, no real clock changes.
