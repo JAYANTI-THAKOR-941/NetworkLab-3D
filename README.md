@@ -321,3 +321,7 @@ Available at `/#/lab/qos`. Deterministic equal-size packet simulation, DSCP clas
 ## Practical 66 — Wrong IP or Subnet Troubleshooting
 
 Available at `/#/lab/ip-troubleshooting`. Editable IPv4 addresses/prefixes, duplicate and invalid host checks, directional subnet decisions, simulated ARP/ICMP, Windows diagnostic reference and fault correction. No live network.
+
+## Practical 67 — Missing Default Gateway Troubleshooting
+
+Available at `/#/lab/gateway-troubleshooting`. Two LANs, local versus routed ping, editable gateways, router interface faults, directional ARP and ICMP forwarding, return-path diagnostics. No live network.

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {presets,journey} from '../src/engine/gatewayTroubleshoot.js';
+test('local and remote connectivity',()=>{assert.equal(journey(presets.missing(),'A','B').success,true);assert.equal(journey(presets.missing()).success,false);assert.equal(journey(presets.healthy()).success,true);});
+test('return failure and router faults',()=>{const j=journey(presets.return());assert.equal(j.requestDelivered,true);assert.equal(j.success,false);for(const key of ['wrong','offlink','down'])assert.equal(journey(presets[key]()).success,false);});
