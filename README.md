@@ -277,3 +277,7 @@ Available at `/#/lab/wifi-security`. Conceptual open/WPA2-Personal/WPA3-Personal
 ## Practical 55 — Wireless LAN Controller
 
 Available at `/#/lab/wlc`. Three lightweight APs, CAPWAP discovery/join and centralized profile updates, two clients, modeled roaming and central switching, outage and trust failure. Conceptual protocol simulation only.
+
+## Practical 56 — Standard and Extended ACLs
+
+Available at `/#/lab/acl`. Editable ordered IPv4 rules, wildcard masks, protocol and destination port filters, inbound/outbound attachment, implicit deny, simulated forwarding and IOS-style reference. No live router or packet encoding.

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,blank,wildcardMatch,journey} from '../src/engine/acl.js';
+test('wildcards',()=>{assert.equal(wildcardMatch('192.168.10.20','192.168.10.0','0.0.0.255'),true);assert.equal(wildcardMatch('192.168.11.20','192.168.10.0','0.0.0.255'),false);});
+test('first match and implicit deny',()=>{const c=defaults();assert.equal(journey(c).verdict.permit,false);assert.equal(journey({...c,source:'A'}).verdict.permit,true);assert.equal(journey({...c,rules:[blank(),...c.rules]}).verdict.permit,true);assert.equal(journey({...c,rules:[]}).verdict.permit,false);assert.equal(journey({...c,reverse:true}).verdict.permit,true);});
