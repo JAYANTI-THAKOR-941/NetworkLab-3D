@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,operate} from '../src/engine/dhcpSnooping.js';
+test('default protection',()=>{const j=operate(defaults(),{type:'discover'});assert.equal(j.state.leases.P1.server,'D');assert.equal(j.state.bindings.P1.server,'D');assert.equal(j.state.drops,1);assert.ok(j.captures.every(x=>x.packet.valid));});
+test('disabled protection and expiry',()=>{let s=defaults();s.enabled=false;const j=operate(s,{type:'discover'});assert.equal(j.state.leases.P1.server,'U');assert.equal(Object.keys(j.state.bindings).length,0);s=operate(j.state,{type:'advance'}).state;s=operate(s,{type:'advance'}).state;assert.equal(Object.keys(s.leases).length,0);});

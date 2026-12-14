@@ -285,3 +285,7 @@ Available at `/#/lab/acl`. Editable ordered IPv4 rules, wildcard masks, protocol
 ## Practical 57 — Stateful Firewall
 
 Available at `/#/lab/firewall`. LAN/WAN/DMZ policies, simplified TCP and UDP connection tracking, timeout, stateful/stateless comparison and 3D packet decisions. Educational model; no actual firewall changes.
+
+## Practical 58 — DHCP Snooping
+
+Available at `/#/lab/dhcp-snooping`. Defensive DHCP offer filtering, trusted/untrusted ports, VLAN-specific protection, client leases and snooping bindings, expiration, generated DHCP/UDP/IPv4/Ethernet messages. No live network.
